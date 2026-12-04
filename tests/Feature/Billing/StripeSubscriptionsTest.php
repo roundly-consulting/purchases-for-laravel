@@ -281,6 +281,8 @@ it('swaps a price, adds a metered item and removes one', function (): void {
 });
 
 it('cancels at the period end, resumes, and cancels immediately', function (): void {
+    // Inside the fixture's billing period (2026-11-01 to 2026-12-01), so the row is active.
+    Carbon::setTestNow(Carbon::parse('2026-11-15 10:00', 'UTC'));
     Event::fake([SubscriptionCanceled::class]);
     subscriptionsTestCompany();
 
