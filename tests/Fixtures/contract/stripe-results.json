@@ -1,0 +1,1474 @@
+[
+    {
+        "name": "payment intent succeeded",
+        "type": "payment_intent.succeeded",
+        "object": {
+            "id": "pi_1",
+            "object": "payment_intent",
+            "amount": 1999,
+            "currency": "usd",
+            "status": "succeeded",
+            "customer": "cus_1",
+            "invoice": null
+        },
+        "snapshot": {
+            "origin": "provider",
+            "provider": "stripe",
+            "type": "purchase",
+            "provider_id": "pi_1",
+            "status": "completed",
+            "transaction_id": "pi_1",
+            "name": null,
+            "product_id": null,
+            "price": {
+                "minor": "1999",
+                "decimal": "19.99",
+                "currency": "USD"
+            },
+            "active_from": null,
+            "trial_ends_at": null,
+            "ends_at": null,
+            "refund_reason": null,
+            "chargeback": false,
+            "occurred_at": "2025-11-15T09:46:40+00:00",
+            "customer_id": "cus_1",
+            "cancel_at_period_end": null,
+            "event_id": "evt_payment_intent_succeeded",
+            "signal": null,
+            "subscription_id": null,
+            "cancels_at": null,
+            "items": [],
+            "raw": {
+                "id": "pi_1",
+                "object": "payment_intent",
+                "amount": 1999,
+                "currency": "usd",
+                "status": "succeeded",
+                "customer": "cus_1",
+                "invoice": null
+            }
+        }
+    },
+    {
+        "name": "payment intent paying an invoice",
+        "type": "payment_intent.succeeded",
+        "object": {
+            "id": "pi_2",
+            "amount": 1999,
+            "currency": "usd",
+            "status": "succeeded",
+            "invoice": "in_1"
+        },
+        "snapshot": {
+            "origin": "provider",
+            "provider": "stripe",
+            "type": "notification",
+            "provider_id": "pi_2",
+            "status": "processing",
+            "transaction_id": null,
+            "name": null,
+            "product_id": null,
+            "price": null,
+            "active_from": null,
+            "trial_ends_at": null,
+            "ends_at": null,
+            "refund_reason": null,
+            "chargeback": false,
+            "occurred_at": "2025-11-15T09:46:40+00:00",
+            "customer_id": null,
+            "cancel_at_period_end": null,
+            "event_id": "evt_payment_intent_paying_an_invoice",
+            "signal": null,
+            "subscription_id": null,
+            "cancels_at": null,
+            "items": [],
+            "raw": {
+                "id": "pi_2",
+                "amount": 1999,
+                "currency": "usd",
+                "status": "succeeded",
+                "invoice": "in_1"
+            }
+        }
+    },
+    {
+        "name": "payment intent failed",
+        "type": "payment_intent.payment_failed",
+        "object": {
+            "id": "pi_3",
+            "amount": "500",
+            "currency": "isk",
+            "status": "requires_payment_method",
+            "customer": {
+                "id": "cus_2"
+            },
+            "invoice": null
+        },
+        "snapshot": {
+            "origin": "provider",
+            "provider": "stripe",
+            "type": "purchase",
+            "provider_id": "pi_3",
+            "status": "failed",
+            "transaction_id": "pi_3",
+            "name": null,
+            "product_id": null,
+            "price": {
+                "minor": "5",
+                "decimal": "5",
+                "currency": "ISK"
+            },
+            "active_from": null,
+            "trial_ends_at": null,
+            "ends_at": null,
+            "refund_reason": null,
+            "chargeback": false,
+            "occurred_at": "2025-11-15T09:46:40+00:00",
+            "customer_id": "cus_2",
+            "cancel_at_period_end": null,
+            "event_id": "evt_payment_intent_failed",
+            "signal": null,
+            "subscription_id": null,
+            "cancels_at": null,
+            "items": [],
+            "raw": {
+                "id": "pi_3",
+                "amount": "500",
+                "currency": "isk",
+                "status": "requires_payment_method",
+                "customer": {
+                    "id": "cus_2"
+                },
+                "invoice": null
+            }
+        }
+    },
+    {
+        "name": "payment intent float amount",
+        "type": "payment_intent.succeeded",
+        "object": {
+            "id": "pi_4",
+            "amount": 12.5,
+            "currency": "usd",
+            "status": "processing",
+            "invoice": null
+        },
+        "snapshot": {
+            "origin": "provider",
+            "provider": "stripe",
+            "type": "purchase",
+            "provider_id": "pi_4",
+            "status": "processing",
+            "transaction_id": "pi_4",
+            "name": null,
+            "product_id": null,
+            "price": null,
+            "active_from": null,
+            "trial_ends_at": null,
+            "ends_at": null,
+            "refund_reason": null,
+            "chargeback": false,
+            "occurred_at": "2025-11-15T09:46:40+00:00",
+            "customer_id": null,
+            "cancel_at_period_end": null,
+            "event_id": "evt_payment_intent_float_amount",
+            "signal": null,
+            "subscription_id": null,
+            "cancels_at": null,
+            "items": [],
+            "raw": {
+                "id": "pi_4",
+                "amount": 12.5,
+                "currency": "usd",
+                "status": "processing",
+                "invoice": null
+            }
+        }
+    },
+    {
+        "name": "checkout paid",
+        "type": "checkout.session.completed",
+        "object": {
+            "id": "cs_1",
+            "mode": "payment",
+            "payment_status": "paid",
+            "payment_intent": "pi_9",
+            "amount_total": 5000,
+            "currency": "eur",
+            "customer": "cus_1"
+        },
+        "snapshot": {
+            "origin": "provider",
+            "provider": "stripe",
+            "type": "purchase",
+            "provider_id": "pi_9",
+            "status": "completed",
+            "transaction_id": "pi_9",
+            "name": null,
+            "product_id": null,
+            "price": {
+                "minor": "5000",
+                "decimal": "50.00",
+                "currency": "EUR"
+            },
+            "active_from": null,
+            "trial_ends_at": null,
+            "ends_at": null,
+            "refund_reason": null,
+            "chargeback": false,
+            "occurred_at": "2025-11-15T09:46:40+00:00",
+            "customer_id": "cus_1",
+            "cancel_at_period_end": null,
+            "event_id": "evt_checkout_paid",
+            "signal": null,
+            "subscription_id": null,
+            "cancels_at": null,
+            "items": [],
+            "raw": {
+                "id": "cs_1",
+                "mode": "payment",
+                "payment_status": "paid",
+                "payment_intent": "pi_9",
+                "amount_total": 5000,
+                "currency": "eur",
+                "customer": "cus_1"
+            }
+        }
+    },
+    {
+        "name": "checkout delayed",
+        "type": "checkout.session.completed",
+        "object": {
+            "id": "cs_2",
+            "mode": "payment",
+            "payment_status": "unpaid",
+            "amount_total": 5000,
+            "currency": "mga"
+        },
+        "snapshot": {
+            "origin": "provider",
+            "provider": "stripe",
+            "type": "purchase",
+            "provider_id": "cs_2",
+            "status": "pending",
+            "transaction_id": "cs_2",
+            "name": null,
+            "product_id": null,
+            "price": {
+                "minor": "500000",
+                "decimal": "5000.00",
+                "currency": "MGA"
+            },
+            "active_from": null,
+            "trial_ends_at": null,
+            "ends_at": null,
+            "refund_reason": null,
+            "chargeback": false,
+            "occurred_at": "2025-11-15T09:46:40+00:00",
+            "customer_id": null,
+            "cancel_at_period_end": null,
+            "event_id": "evt_checkout_delayed",
+            "signal": null,
+            "subscription_id": null,
+            "cancels_at": null,
+            "items": [],
+            "raw": {
+                "id": "cs_2",
+                "mode": "payment",
+                "payment_status": "unpaid",
+                "amount_total": 5000,
+                "currency": "mga"
+            }
+        }
+    },
+    {
+        "name": "checkout setup",
+        "type": "checkout.session.completed",
+        "object": {
+            "id": "cs_3",
+            "mode": "setup",
+            "customer": "cus_1",
+            "setup_intent": "seti_1",
+            "metadata": {
+                "purchases_default_payment_method": "true"
+            }
+        },
+        "snapshot": {
+            "origin": "provider",
+            "provider": "stripe",
+            "type": "notification",
+            "provider_id": "cs_3",
+            "status": "processing",
+            "transaction_id": null,
+            "name": null,
+            "product_id": null,
+            "price": null,
+            "active_from": null,
+            "trial_ends_at": null,
+            "ends_at": null,
+            "refund_reason": null,
+            "chargeback": false,
+            "occurred_at": "2025-11-15T09:46:40+00:00",
+            "customer_id": "cus_1",
+            "cancel_at_period_end": null,
+            "event_id": "evt_checkout_setup",
+            "signal": "payment_method_collected",
+            "subscription_id": null,
+            "cancels_at": null,
+            "items": [],
+            "raw": {
+                "id": "cs_3",
+                "mode": "setup",
+                "customer": "cus_1",
+                "setup_intent": "seti_1",
+                "metadata": {
+                    "purchases_default_payment_method": "true"
+                }
+            }
+        }
+    },
+    {
+        "name": "checkout subscription",
+        "type": "checkout.session.completed",
+        "object": {
+            "id": "cs_4",
+            "mode": "subscription",
+            "customer": "cus_1"
+        },
+        "snapshot": {
+            "origin": "provider",
+            "provider": "stripe",
+            "type": "notification",
+            "provider_id": "cs_4",
+            "status": "processing",
+            "transaction_id": null,
+            "name": null,
+            "product_id": null,
+            "price": null,
+            "active_from": null,
+            "trial_ends_at": null,
+            "ends_at": null,
+            "refund_reason": null,
+            "chargeback": false,
+            "occurred_at": "2025-11-15T09:46:40+00:00",
+            "customer_id": null,
+            "cancel_at_period_end": null,
+            "event_id": "evt_checkout_subscription",
+            "signal": null,
+            "subscription_id": null,
+            "cancels_at": null,
+            "items": [],
+            "raw": {
+                "id": "cs_4",
+                "mode": "subscription",
+                "customer": "cus_1"
+            }
+        }
+    },
+    {
+        "name": "invoice paid one-off",
+        "type": "invoice.paid",
+        "object": {
+            "id": "in_2",
+            "amount_paid": 2500,
+            "currency": "ugx",
+            "payment_intent": "pi_5",
+            "customer": "cus_1",
+            "billing_reason": "manual"
+        },
+        "snapshot": {
+            "origin": "provider",
+            "provider": "stripe",
+            "type": "purchase",
+            "provider_id": "in_2",
+            "status": "completed",
+            "transaction_id": "pi_5",
+            "name": null,
+            "product_id": null,
+            "price": {
+                "minor": "25",
+                "decimal": "25",
+                "currency": "UGX"
+            },
+            "active_from": null,
+            "trial_ends_at": null,
+            "ends_at": null,
+            "refund_reason": null,
+            "chargeback": false,
+            "occurred_at": "2025-11-15T09:46:40+00:00",
+            "customer_id": "cus_1",
+            "cancel_at_period_end": null,
+            "event_id": "evt_invoice_paid_one-off",
+            "signal": null,
+            "subscription_id": null,
+            "cancels_at": null,
+            "items": [],
+            "raw": {
+                "id": "in_2",
+                "amount_paid": 2500,
+                "currency": "ugx",
+                "payment_intent": "pi_5",
+                "customer": "cus_1",
+                "billing_reason": "manual"
+            }
+        }
+    },
+    {
+        "name": "invoice paid subscription",
+        "type": "invoice.paid",
+        "object": {
+            "id": "in_3",
+            "amount_paid": 2500,
+            "currency": "eur",
+            "parent": {
+                "subscription_details": {
+                    "subscription": "sub_1"
+                }
+            }
+        },
+        "snapshot": {
+            "origin": "provider",
+            "provider": "stripe",
+            "type": "notification",
+            "provider_id": "in_3",
+            "status": "processing",
+            "transaction_id": null,
+            "name": null,
+            "product_id": null,
+            "price": null,
+            "active_from": null,
+            "trial_ends_at": null,
+            "ends_at": null,
+            "refund_reason": null,
+            "chargeback": false,
+            "occurred_at": "2025-11-15T09:46:40+00:00",
+            "customer_id": null,
+            "cancel_at_period_end": null,
+            "event_id": "evt_invoice_paid_subscription",
+            "signal": null,
+            "subscription_id": null,
+            "cancels_at": null,
+            "items": [],
+            "raw": {
+                "id": "in_3",
+                "amount_paid": 2500,
+                "currency": "eur",
+                "parent": {
+                    "subscription_details": {
+                        "subscription": "sub_1"
+                    }
+                }
+            }
+        }
+    },
+    {
+        "name": "invoice payment failed",
+        "type": "invoice.payment_failed",
+        "object": {
+            "id": "in_4",
+            "amount_due": 900,
+            "currency": "jpy",
+            "payment_intent": {
+                "id": "pi_6"
+            },
+            "billing_reason": "manual"
+        },
+        "snapshot": {
+            "origin": "provider",
+            "provider": "stripe",
+            "type": "purchase",
+            "provider_id": "in_4",
+            "status": "failed",
+            "transaction_id": "in_4",
+            "name": null,
+            "product_id": null,
+            "price": {
+                "minor": "900",
+                "decimal": "900",
+                "currency": "JPY"
+            },
+            "active_from": null,
+            "trial_ends_at": null,
+            "ends_at": null,
+            "refund_reason": null,
+            "chargeback": false,
+            "occurred_at": "2025-11-15T09:46:40+00:00",
+            "customer_id": null,
+            "cancel_at_period_end": null,
+            "event_id": "evt_invoice_payment_failed",
+            "signal": null,
+            "subscription_id": null,
+            "cancels_at": null,
+            "items": [],
+            "raw": {
+                "id": "in_4",
+                "amount_due": 900,
+                "currency": "jpy",
+                "payment_intent": {
+                    "id": "pi_6"
+                },
+                "billing_reason": "manual"
+            }
+        }
+    },
+    {
+        "name": "invoice action required",
+        "type": "invoice.payment_action_required",
+        "object": {
+            "id": "in_5",
+            "amount_due": 1200,
+            "currency": "eur",
+            "customer": "cus_1",
+            "hosted_invoice_url": "https://invoice.stripe.com/i/1",
+            "parent": {
+                "subscription_details": {
+                    "subscription": {
+                        "id": "sub_1"
+                    }
+                }
+            }
+        },
+        "snapshot": {
+            "origin": "provider",
+            "provider": "stripe",
+            "type": "notification",
+            "provider_id": "in_5",
+            "status": "pending",
+            "transaction_id": null,
+            "name": null,
+            "product_id": null,
+            "price": {
+                "minor": "1200",
+                "decimal": "12.00",
+                "currency": "EUR"
+            },
+            "active_from": null,
+            "trial_ends_at": null,
+            "ends_at": null,
+            "refund_reason": null,
+            "chargeback": false,
+            "occurred_at": "2025-11-15T09:46:40+00:00",
+            "customer_id": "cus_1",
+            "cancel_at_period_end": null,
+            "event_id": "evt_invoice_action_required",
+            "signal": "payment_action_required",
+            "subscription_id": "sub_1",
+            "cancels_at": null,
+            "items": [],
+            "raw": {
+                "id": "in_5",
+                "amount_due": 1200,
+                "currency": "eur",
+                "customer": "cus_1",
+                "hosted_invoice_url": "https://invoice.stripe.com/i/1",
+                "parent": {
+                    "subscription_details": {
+                        "subscription": {
+                            "id": "sub_1"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    {
+        "name": "subscription updated",
+        "type": "customer.subscription.updated",
+        "object": {
+            "status": "past_due",
+            "cancel_at_period_end": true,
+            "cancel_at": 1764547200,
+            "trial_end": 1762000000,
+            "id": "sub_1",
+            "object": "subscription",
+            "customer": "cus_1",
+            "canceled_at": null,
+            "metadata": [],
+            "items": {
+                "object": "list",
+                "data": [
+                    {
+                        "id": "si_seats",
+                        "object": "subscription_item",
+                        "current_period_start": 1793491200,
+                        "current_period_end": 1796083200,
+                        "price": {
+                            "id": "price_seats",
+                            "object": "price",
+                            "nickname": null,
+                            "lookup_key": null,
+                            "product": "prod_price_seats",
+                            "currency": "eur",
+                            "unit_amount": 1200,
+                            "recurring": {
+                                "interval": "month",
+                                "usage_type": "licensed"
+                            }
+                        },
+                        "quantity": 10
+                    },
+                    {
+                        "id": "si_storage",
+                        "object": "subscription_item",
+                        "current_period_start": 1793491200,
+                        "current_period_end": 1796083200,
+                        "price": {
+                            "id": "price_storage",
+                            "object": "price",
+                            "nickname": null,
+                            "lookup_key": null,
+                            "product": "prod_price_storage",
+                            "currency": "eur",
+                            "unit_amount": 1200,
+                            "recurring": {
+                                "interval": "month",
+                                "usage_type": "metered"
+                            }
+                        }
+                    }
+                ],
+                "has_more": false
+            }
+        },
+        "snapshot": {
+            "origin": "provider",
+            "provider": "stripe",
+            "type": "subscription",
+            "provider_id": "sub_1",
+            "status": "in_grace",
+            "transaction_id": "sub_1",
+            "name": null,
+            "product_id": "prod_price_seats",
+            "price": null,
+            "active_from": "2026-11-01T00:00:00+00:00",
+            "trial_ends_at": "2025-11-01T12:26:40+00:00",
+            "ends_at": "2026-12-01T00:00:00+00:00",
+            "refund_reason": null,
+            "chargeback": false,
+            "occurred_at": "2025-11-15T09:46:40+00:00",
+            "customer_id": "cus_1",
+            "cancel_at_period_end": true,
+            "event_id": "evt_subscription_updated",
+            "signal": null,
+            "subscription_id": null,
+            "cancels_at": "2025-12-01T00:00:00+00:00",
+            "items": [
+                {
+                    "name": "prod_price_seats",
+                    "provider_id": "si_seats",
+                    "price": {
+                        "minor": "1200",
+                        "decimal": "12.00",
+                        "currency": "EUR"
+                    },
+                    "quantity": 10,
+                    "metered": false,
+                    "price_id": "price_seats"
+                },
+                {
+                    "name": "prod_price_storage",
+                    "provider_id": "si_storage",
+                    "price": {
+                        "minor": "1200",
+                        "decimal": "12.00",
+                        "currency": "EUR"
+                    },
+                    "quantity": 1,
+                    "metered": true,
+                    "price_id": "price_storage"
+                }
+            ],
+            "raw": {
+                "status": "past_due",
+                "cancel_at_period_end": true,
+                "cancel_at": 1764547200,
+                "trial_end": 1762000000,
+                "id": "sub_1",
+                "object": "subscription",
+                "customer": "cus_1",
+                "canceled_at": null,
+                "metadata": [],
+                "items": {
+                    "object": "list",
+                    "data": [
+                        {
+                            "id": "si_seats",
+                            "object": "subscription_item",
+                            "current_period_start": 1793491200,
+                            "current_period_end": 1796083200,
+                            "price": {
+                                "id": "price_seats",
+                                "object": "price",
+                                "nickname": null,
+                                "lookup_key": null,
+                                "product": "prod_price_seats",
+                                "currency": "eur",
+                                "unit_amount": 1200,
+                                "recurring": {
+                                    "interval": "month",
+                                    "usage_type": "licensed"
+                                }
+                            },
+                            "quantity": 10
+                        },
+                        {
+                            "id": "si_storage",
+                            "object": "subscription_item",
+                            "current_period_start": 1793491200,
+                            "current_period_end": 1796083200,
+                            "price": {
+                                "id": "price_storage",
+                                "object": "price",
+                                "nickname": null,
+                                "lookup_key": null,
+                                "product": "prod_price_storage",
+                                "currency": "eur",
+                                "unit_amount": 1200,
+                                "recurring": {
+                                    "interval": "month",
+                                    "usage_type": "metered"
+                                }
+                            }
+                        }
+                    ],
+                    "has_more": false
+                }
+            }
+        }
+    },
+    {
+        "name": "subscription legacy period",
+        "type": "customer.subscription.created",
+        "object": {
+            "id": "sub_2",
+            "status": "trialing",
+            "customer": "cus_3",
+            "current_period_start": 1762000000,
+            "current_period_end": "1764592000",
+            "items": {
+                "data": [
+                    {
+                        "id": "si_1",
+                        "quantity": "2",
+                        "price": {
+                            "id": "price_1",
+                            "nickname": "Gold",
+                            "product": {
+                                "id": "prod_1"
+                            },
+                            "unit_amount": 999,
+                            "currency": "usd"
+                        }
+                    }
+                ]
+            }
+        },
+        "snapshot": {
+            "origin": "provider",
+            "provider": "stripe",
+            "type": "subscription",
+            "provider_id": "sub_2",
+            "status": "completed",
+            "transaction_id": "sub_2",
+            "name": null,
+            "product_id": "prod_1",
+            "price": null,
+            "active_from": "2025-11-01T12:26:40+00:00",
+            "trial_ends_at": null,
+            "ends_at": "2025-12-01T12:26:40+00:00",
+            "refund_reason": null,
+            "chargeback": false,
+            "occurred_at": "2025-11-15T09:46:40+00:00",
+            "customer_id": "cus_3",
+            "cancel_at_period_end": null,
+            "event_id": "evt_subscription_legacy_period",
+            "signal": null,
+            "subscription_id": null,
+            "cancels_at": null,
+            "items": [
+                {
+                    "name": "Gold",
+                    "provider_id": "si_1",
+                    "price": {
+                        "minor": "999",
+                        "decimal": "9.99",
+                        "currency": "USD"
+                    },
+                    "quantity": 1,
+                    "metered": false,
+                    "price_id": "price_1"
+                }
+            ],
+            "raw": {
+                "id": "sub_2",
+                "status": "trialing",
+                "customer": "cus_3",
+                "current_period_start": 1762000000,
+                "current_period_end": "1764592000",
+                "items": {
+                    "data": [
+                        {
+                            "id": "si_1",
+                            "quantity": "2",
+                            "price": {
+                                "id": "price_1",
+                                "nickname": "Gold",
+                                "product": {
+                                    "id": "prod_1"
+                                },
+                                "unit_amount": 999,
+                                "currency": "usd"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "name": "subscription unknown status",
+        "type": "customer.subscription.deleted",
+        "object": {
+            "id": "sub_3",
+            "status": "mystery",
+            "items": {
+                "data": [
+                    "not an item",
+                    {
+                        "id": "si_2",
+                        "price": {
+                            "lookup_key": "basic"
+                        }
+                    }
+                ]
+            }
+        },
+        "snapshot": {
+            "origin": "provider",
+            "provider": "stripe",
+            "type": "subscription",
+            "provider_id": "sub_3",
+            "status": "processing",
+            "transaction_id": "sub_3",
+            "name": null,
+            "product_id": null,
+            "price": null,
+            "active_from": null,
+            "trial_ends_at": null,
+            "ends_at": null,
+            "refund_reason": null,
+            "chargeback": false,
+            "occurred_at": "2025-11-15T09:46:40+00:00",
+            "customer_id": null,
+            "cancel_at_period_end": null,
+            "event_id": "evt_subscription_unknown_status",
+            "signal": null,
+            "subscription_id": null,
+            "cancels_at": null,
+            "items": [
+                {
+                    "name": "basic",
+                    "provider_id": "si_2",
+                    "price": null,
+                    "quantity": 1,
+                    "metered": false,
+                    "price_id": null
+                }
+            ],
+            "raw": {
+                "id": "sub_3",
+                "status": "mystery",
+                "items": {
+                    "data": [
+                        "not an item",
+                        {
+                            "id": "si_2",
+                            "price": {
+                                "lookup_key": "basic"
+                            }
+                        }
+                    ]
+                }
+            }
+        }
+    },
+    {
+        "name": "trial will end",
+        "type": "customer.subscription.trial_will_end",
+        "object": {
+            "status": "trialing",
+            "id": "sub_1",
+            "object": "subscription",
+            "customer": "cus_1",
+            "cancel_at_period_end": false,
+            "cancel_at": null,
+            "canceled_at": null,
+            "trial_end": null,
+            "metadata": [],
+            "items": {
+                "object": "list",
+                "data": [
+                    {
+                        "id": "si_seats",
+                        "object": "subscription_item",
+                        "current_period_start": 1793491200,
+                        "current_period_end": 1796083200,
+                        "price": {
+                            "id": "price_seats",
+                            "object": "price",
+                            "nickname": null,
+                            "lookup_key": null,
+                            "product": "prod_price_seats",
+                            "currency": "eur",
+                            "unit_amount": 1200,
+                            "recurring": {
+                                "interval": "month",
+                                "usage_type": "licensed"
+                            }
+                        },
+                        "quantity": 10
+                    },
+                    {
+                        "id": "si_storage",
+                        "object": "subscription_item",
+                        "current_period_start": 1793491200,
+                        "current_period_end": 1796083200,
+                        "price": {
+                            "id": "price_storage",
+                            "object": "price",
+                            "nickname": null,
+                            "lookup_key": null,
+                            "product": "prod_price_storage",
+                            "currency": "eur",
+                            "unit_amount": 1200,
+                            "recurring": {
+                                "interval": "month",
+                                "usage_type": "metered"
+                            }
+                        }
+                    }
+                ],
+                "has_more": false
+            }
+        },
+        "snapshot": {
+            "origin": "provider",
+            "provider": "stripe",
+            "type": "subscription",
+            "provider_id": "sub_1",
+            "status": "completed",
+            "transaction_id": "sub_1",
+            "name": null,
+            "product_id": "prod_price_seats",
+            "price": null,
+            "active_from": "2026-11-01T00:00:00+00:00",
+            "trial_ends_at": null,
+            "ends_at": "2026-12-01T00:00:00+00:00",
+            "refund_reason": null,
+            "chargeback": false,
+            "occurred_at": "2025-11-15T09:46:40+00:00",
+            "customer_id": "cus_1",
+            "cancel_at_period_end": false,
+            "event_id": "evt_trial_will_end",
+            "signal": "trial_will_end",
+            "subscription_id": null,
+            "cancels_at": null,
+            "items": [
+                {
+                    "name": "prod_price_seats",
+                    "provider_id": "si_seats",
+                    "price": {
+                        "minor": "1200",
+                        "decimal": "12.00",
+                        "currency": "EUR"
+                    },
+                    "quantity": 10,
+                    "metered": false,
+                    "price_id": "price_seats"
+                },
+                {
+                    "name": "prod_price_storage",
+                    "provider_id": "si_storage",
+                    "price": {
+                        "minor": "1200",
+                        "decimal": "12.00",
+                        "currency": "EUR"
+                    },
+                    "quantity": 1,
+                    "metered": true,
+                    "price_id": "price_storage"
+                }
+            ],
+            "raw": {
+                "status": "trialing",
+                "id": "sub_1",
+                "object": "subscription",
+                "customer": "cus_1",
+                "cancel_at_period_end": false,
+                "cancel_at": null,
+                "canceled_at": null,
+                "trial_end": null,
+                "metadata": [],
+                "items": {
+                    "object": "list",
+                    "data": [
+                        {
+                            "id": "si_seats",
+                            "object": "subscription_item",
+                            "current_period_start": 1793491200,
+                            "current_period_end": 1796083200,
+                            "price": {
+                                "id": "price_seats",
+                                "object": "price",
+                                "nickname": null,
+                                "lookup_key": null,
+                                "product": "prod_price_seats",
+                                "currency": "eur",
+                                "unit_amount": 1200,
+                                "recurring": {
+                                    "interval": "month",
+                                    "usage_type": "licensed"
+                                }
+                            },
+                            "quantity": 10
+                        },
+                        {
+                            "id": "si_storage",
+                            "object": "subscription_item",
+                            "current_period_start": 1793491200,
+                            "current_period_end": 1796083200,
+                            "price": {
+                                "id": "price_storage",
+                                "object": "price",
+                                "nickname": null,
+                                "lookup_key": null,
+                                "product": "prod_price_storage",
+                                "currency": "eur",
+                                "unit_amount": 1200,
+                                "recurring": {
+                                    "interval": "month",
+                                    "usage_type": "metered"
+                                }
+                            }
+                        }
+                    ],
+                    "has_more": false
+                }
+            }
+        }
+    },
+    {
+        "name": "charge refunded",
+        "type": "charge.refunded",
+        "object": {
+            "id": "ch_1",
+            "payment_intent": "pi_1",
+            "amount_refunded": 1999,
+            "currency": "usd",
+            "refunded": true,
+            "reason": "requested_by_customer",
+            "customer": "cus_1"
+        },
+        "snapshot": {
+            "origin": "provider",
+            "provider": "stripe",
+            "type": "refund",
+            "provider_id": "pi_1",
+            "status": "refunded",
+            "transaction_id": "pi_1",
+            "name": null,
+            "product_id": null,
+            "price": {
+                "minor": "1999",
+                "decimal": "19.99",
+                "currency": "USD"
+            },
+            "active_from": null,
+            "trial_ends_at": null,
+            "ends_at": null,
+            "refund_reason": "requested_by_customer",
+            "chargeback": false,
+            "occurred_at": "2025-11-15T09:46:40+00:00",
+            "customer_id": "cus_1",
+            "cancel_at_period_end": null,
+            "event_id": "evt_charge_refunded",
+            "signal": null,
+            "subscription_id": null,
+            "cancels_at": null,
+            "items": [],
+            "raw": {
+                "id": "ch_1",
+                "payment_intent": "pi_1",
+                "amount_refunded": 1999,
+                "currency": "usd",
+                "refunded": true,
+                "reason": "requested_by_customer",
+                "customer": "cus_1"
+            }
+        }
+    },
+    {
+        "name": "charge partly refunded",
+        "type": "charge.refunded",
+        "object": {
+            "id": "ch_2",
+            "payment_intent": "",
+            "amount_refunded": 500,
+            "currency": "usd",
+            "refunded": false
+        },
+        "snapshot": {
+            "origin": "provider",
+            "provider": "stripe",
+            "type": "refund",
+            "provider_id": "ch_2",
+            "status": "completed",
+            "transaction_id": null,
+            "name": null,
+            "product_id": null,
+            "price": {
+                "minor": "500",
+                "decimal": "5.00",
+                "currency": "USD"
+            },
+            "active_from": null,
+            "trial_ends_at": null,
+            "ends_at": null,
+            "refund_reason": null,
+            "chargeback": false,
+            "occurred_at": "2025-11-15T09:46:40+00:00",
+            "customer_id": null,
+            "cancel_at_period_end": null,
+            "event_id": "evt_charge_partly_refunded",
+            "signal": null,
+            "subscription_id": null,
+            "cancels_at": null,
+            "items": [],
+            "raw": {
+                "id": "ch_2",
+                "payment_intent": "",
+                "amount_refunded": 500,
+                "currency": "usd",
+                "refunded": false
+            }
+        }
+    },
+    {
+        "name": "dispute created",
+        "type": "charge.dispute.created",
+        "object": {
+            "id": "dp_1",
+            "payment_intent": "pi_1",
+            "amount": 1999,
+            "currency": "usd",
+            "status": "needs_response",
+            "reason": "fraudulent",
+            "charge": {
+                "id": "ch_1",
+                "customer": "cus_7"
+            }
+        },
+        "snapshot": {
+            "origin": "provider",
+            "provider": "stripe",
+            "type": "refund",
+            "provider_id": "dp_1",
+            "status": "refunded",
+            "transaction_id": "pi_1",
+            "name": null,
+            "product_id": null,
+            "price": {
+                "minor": "1999",
+                "decimal": "19.99",
+                "currency": "USD"
+            },
+            "active_from": null,
+            "trial_ends_at": null,
+            "ends_at": null,
+            "refund_reason": "fraudulent",
+            "chargeback": true,
+            "occurred_at": "2025-11-15T09:46:40+00:00",
+            "customer_id": "cus_7",
+            "cancel_at_period_end": null,
+            "event_id": "evt_dispute_created",
+            "signal": null,
+            "subscription_id": null,
+            "cancels_at": null,
+            "items": [],
+            "raw": {
+                "id": "dp_1",
+                "payment_intent": "pi_1",
+                "amount": 1999,
+                "currency": "usd",
+                "status": "needs_response",
+                "reason": "fraudulent",
+                "charge": {
+                    "id": "ch_1",
+                    "customer": "cus_7"
+                }
+            }
+        }
+    },
+    {
+        "name": "dispute warning",
+        "type": "charge.dispute.created",
+        "object": {
+            "id": "dp_2",
+            "payment_intent": "pi_1",
+            "amount": 1999,
+            "currency": "usd",
+            "status": "warning_needs_response",
+            "customer": "cus_1"
+        },
+        "snapshot": {
+            "origin": "provider",
+            "provider": "stripe",
+            "type": "notification",
+            "provider_id": "dp_2",
+            "status": "processing",
+            "transaction_id": "pi_1",
+            "name": null,
+            "product_id": null,
+            "price": null,
+            "active_from": null,
+            "trial_ends_at": null,
+            "ends_at": null,
+            "refund_reason": null,
+            "chargeback": false,
+            "occurred_at": "2025-11-15T09:46:40+00:00",
+            "customer_id": "cus_1",
+            "cancel_at_period_end": null,
+            "event_id": "evt_dispute_warning",
+            "signal": null,
+            "subscription_id": null,
+            "cancels_at": null,
+            "items": [],
+            "raw": {
+                "id": "dp_2",
+                "payment_intent": "pi_1",
+                "amount": 1999,
+                "currency": "usd",
+                "status": "warning_needs_response",
+                "customer": "cus_1"
+            }
+        }
+    },
+    {
+        "name": "dispute updated",
+        "type": "charge.dispute.updated",
+        "object": {
+            "id": "dp_1",
+            "payment_intent": "pi_1",
+            "amount": 1999,
+            "currency": "usd",
+            "status": "under_review",
+            "charge": "ch_1"
+        },
+        "snapshot": {
+            "origin": "provider",
+            "provider": "stripe",
+            "type": "notification",
+            "provider_id": "dp_1",
+            "status": "processing",
+            "transaction_id": "pi_1",
+            "name": null,
+            "product_id": null,
+            "price": null,
+            "active_from": null,
+            "trial_ends_at": null,
+            "ends_at": null,
+            "refund_reason": null,
+            "chargeback": false,
+            "occurred_at": "2025-11-15T09:46:40+00:00",
+            "customer_id": null,
+            "cancel_at_period_end": null,
+            "event_id": "evt_dispute_updated",
+            "signal": null,
+            "subscription_id": null,
+            "cancels_at": null,
+            "items": [],
+            "raw": {
+                "id": "dp_1",
+                "payment_intent": "pi_1",
+                "amount": 1999,
+                "currency": "usd",
+                "status": "under_review",
+                "charge": "ch_1"
+            }
+        }
+    },
+    {
+        "name": "dispute won",
+        "type": "charge.dispute.closed",
+        "object": {
+            "id": "dp_1",
+            "payment_intent": "pi_1",
+            "amount": 1999,
+            "currency": "usd",
+            "status": "won",
+            "reason": "fraudulent",
+            "customer": "cus_1"
+        },
+        "snapshot": {
+            "origin": "provider",
+            "provider": "stripe",
+            "type": "refund",
+            "provider_id": "dp_1",
+            "status": "completed",
+            "transaction_id": "pi_1",
+            "name": null,
+            "product_id": null,
+            "price": {
+                "minor": "1999",
+                "decimal": "19.99",
+                "currency": "USD"
+            },
+            "active_from": null,
+            "trial_ends_at": null,
+            "ends_at": null,
+            "refund_reason": "fraudulent",
+            "chargeback": true,
+            "occurred_at": "2025-11-15T09:46:40+00:00",
+            "customer_id": "cus_1",
+            "cancel_at_period_end": null,
+            "event_id": "evt_dispute_won",
+            "signal": null,
+            "subscription_id": null,
+            "cancels_at": null,
+            "items": [],
+            "raw": {
+                "id": "dp_1",
+                "payment_intent": "pi_1",
+                "amount": 1999,
+                "currency": "usd",
+                "status": "won",
+                "reason": "fraudulent",
+                "customer": "cus_1"
+            }
+        }
+    },
+    {
+        "name": "dispute lost",
+        "type": "charge.dispute.closed",
+        "object": {
+            "id": "dp_1",
+            "payment_intent": "pi_1",
+            "amount": 1999,
+            "currency": "usd",
+            "status": "lost",
+            "reason": "fraudulent"
+        },
+        "snapshot": {
+            "origin": "provider",
+            "provider": "stripe",
+            "type": "refund",
+            "provider_id": "dp_1",
+            "status": "refunded",
+            "transaction_id": "pi_1",
+            "name": null,
+            "product_id": null,
+            "price": {
+                "minor": "1999",
+                "decimal": "19.99",
+                "currency": "USD"
+            },
+            "active_from": null,
+            "trial_ends_at": null,
+            "ends_at": null,
+            "refund_reason": "fraudulent",
+            "chargeback": true,
+            "occurred_at": "2025-11-15T09:46:40+00:00",
+            "customer_id": null,
+            "cancel_at_period_end": null,
+            "event_id": "evt_dispute_lost",
+            "signal": null,
+            "subscription_id": null,
+            "cancels_at": null,
+            "items": [],
+            "raw": {
+                "id": "dp_1",
+                "payment_intent": "pi_1",
+                "amount": 1999,
+                "currency": "usd",
+                "status": "lost",
+                "reason": "fraudulent"
+            }
+        }
+    },
+    {
+        "name": "dispute closed otherwise",
+        "type": "charge.dispute.closed",
+        "object": {
+            "id": "dp_3",
+            "amount": 1999,
+            "currency": "usd",
+            "status": "warning_closed"
+        },
+        "snapshot": {
+            "origin": "provider",
+            "provider": "stripe",
+            "type": "notification",
+            "provider_id": "dp_3",
+            "status": "processing",
+            "transaction_id": null,
+            "name": null,
+            "product_id": null,
+            "price": null,
+            "active_from": null,
+            "trial_ends_at": null,
+            "ends_at": null,
+            "refund_reason": null,
+            "chargeback": false,
+            "occurred_at": "2025-11-15T09:46:40+00:00",
+            "customer_id": null,
+            "cancel_at_period_end": null,
+            "event_id": "evt_dispute_closed_otherwise",
+            "signal": null,
+            "subscription_id": null,
+            "cancels_at": null,
+            "items": [],
+            "raw": {
+                "id": "dp_3",
+                "amount": 1999,
+                "currency": "usd",
+                "status": "warning_closed"
+            }
+        }
+    },
+    {
+        "name": "unknown event",
+        "type": "customer.created",
+        "object": {
+            "id": "cus_1",
+            "object": "customer"
+        },
+        "snapshot": {
+            "origin": "provider",
+            "provider": "stripe",
+            "type": "unknown",
+            "provider_id": "evt_unknown_event",
+            "status": "processing",
+            "transaction_id": null,
+            "name": null,
+            "product_id": null,
+            "price": null,
+            "active_from": null,
+            "trial_ends_at": null,
+            "ends_at": null,
+            "refund_reason": null,
+            "chargeback": false,
+            "occurred_at": "2025-11-15T09:46:40+00:00",
+            "customer_id": null,
+            "cancel_at_period_end": null,
+            "event_id": "evt_unknown_event",
+            "signal": null,
+            "subscription_id": null,
+            "cancels_at": null,
+            "items": [],
+            "raw": {
+                "id": "cus_1",
+                "object": "customer"
+            }
+        }
+    }
+]

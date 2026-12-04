@@ -1,0 +1,384 @@
+[
+    {
+        "name": "voided full refund",
+        "notification": {
+            "version": "1.0",
+            "packageName": "com.example.app",
+            "eventTimeMillis": "1763200000123",
+            "voidedPurchaseNotification": {
+                "purchaseToken": "tok-1",
+                "orderId": "GPA.1",
+                "productType": 1,
+                "refundType": 1
+            }
+        },
+        "snapshot": {
+            "origin": "provider",
+            "provider": "google",
+            "type": "refund",
+            "provider_id": "GPA.1",
+            "status": "refunded",
+            "transaction_id": "GPA.1",
+            "name": null,
+            "product_id": null,
+            "price": null,
+            "active_from": null,
+            "trial_ends_at": null,
+            "ends_at": null,
+            "refund_reason": "1",
+            "chargeback": false,
+            "occurred_at": "2025-11-15T09:46:40+00:00",
+            "customer_id": null,
+            "cancel_at_period_end": null,
+            "event_id": "msg-1",
+            "signal": null,
+            "subscription_id": null,
+            "cancels_at": null,
+            "items": [],
+            "raw": {
+                "version": "1.0",
+                "packageName": "com.example.app",
+                "eventTimeMillis": "1763200000123",
+                "voidedPurchaseNotification": {
+                    "purchaseToken": "tok-1",
+                    "orderId": "GPA.1",
+                    "productType": 1,
+                    "refundType": 1
+                }
+            }
+        }
+    },
+    {
+        "name": "voided partial refund",
+        "notification": {
+            "version": "1.0",
+            "packageName": "com.example.app",
+            "eventTimeMillis": 1763200000999,
+            "voidedPurchaseNotification": {
+                "purchaseToken": "tok-2",
+                "productType": 2,
+                "refundType": 2
+            }
+        },
+        "snapshot": {
+            "origin": "provider",
+            "provider": "google",
+            "type": "refund",
+            "provider_id": "tok-2",
+            "status": "completed",
+            "transaction_id": null,
+            "name": null,
+            "product_id": null,
+            "price": null,
+            "active_from": null,
+            "trial_ends_at": null,
+            "ends_at": null,
+            "refund_reason": "2",
+            "chargeback": false,
+            "occurred_at": "2025-11-15T09:46:40+00:00",
+            "customer_id": null,
+            "cancel_at_period_end": null,
+            "event_id": "msg-1",
+            "signal": null,
+            "subscription_id": null,
+            "cancels_at": null,
+            "items": [],
+            "raw": {
+                "version": "1.0",
+                "packageName": "com.example.app",
+                "eventTimeMillis": 1763200000999,
+                "voidedPurchaseNotification": {
+                    "purchaseToken": "tok-2",
+                    "productType": 2,
+                    "refundType": 2
+                }
+            }
+        }
+    },
+    {
+        "name": "foreign package",
+        "notification": {
+            "version": "1.0",
+            "packageName": "com.other.app",
+            "eventTimeMillis": "1763200000000",
+            "subscriptionNotification": {
+                "version": "1.0",
+                "notificationType": 4,
+                "purchaseToken": "tok-3",
+                "subscriptionId": "gold"
+            }
+        },
+        "snapshot": {
+            "origin": "provider",
+            "provider": "google",
+            "type": "notification",
+            "provider_id": "tok-3",
+            "status": "processing",
+            "transaction_id": null,
+            "name": null,
+            "product_id": null,
+            "price": null,
+            "active_from": null,
+            "trial_ends_at": null,
+            "ends_at": null,
+            "refund_reason": null,
+            "chargeback": false,
+            "occurred_at": "2025-11-15T09:46:40+00:00",
+            "customer_id": null,
+            "cancel_at_period_end": null,
+            "event_id": "msg-1",
+            "signal": null,
+            "subscription_id": null,
+            "cancels_at": null,
+            "items": [],
+            "raw": {
+                "version": "1.0",
+                "packageName": "com.other.app",
+                "eventTimeMillis": "1763200000000",
+                "subscriptionNotification": {
+                    "version": "1.0",
+                    "notificationType": 4,
+                    "purchaseToken": "tok-3",
+                    "subscriptionId": "gold"
+                }
+            }
+        }
+    },
+    {
+        "name": "informational type",
+        "notification": {
+            "version": "1.0",
+            "packageName": "com.example.app",
+            "eventTimeMillis": "1763200000000",
+            "subscriptionNotification": {
+                "version": "1.0",
+                "notificationType": 9,
+                "purchaseToken": "tok-4",
+                "subscriptionId": "gold"
+            }
+        },
+        "snapshot": {
+            "origin": "provider",
+            "provider": "google",
+            "type": "notification",
+            "provider_id": "tok-4",
+            "status": "processing",
+            "transaction_id": null,
+            "name": "gold",
+            "product_id": "gold",
+            "price": null,
+            "active_from": null,
+            "trial_ends_at": null,
+            "ends_at": null,
+            "refund_reason": null,
+            "chargeback": false,
+            "occurred_at": "2025-11-15T09:46:40+00:00",
+            "customer_id": null,
+            "cancel_at_period_end": null,
+            "event_id": "msg-1",
+            "signal": null,
+            "subscription_id": null,
+            "cancels_at": null,
+            "items": [],
+            "raw": {
+                "version": "1.0",
+                "packageName": "com.example.app",
+                "eventTimeMillis": "1763200000000",
+                "subscriptionNotification": {
+                    "version": "1.0",
+                    "notificationType": 9,
+                    "purchaseToken": "tok-4",
+                    "subscriptionId": "gold"
+                }
+            }
+        }
+    },
+    {
+        "name": "revoked",
+        "notification": {
+            "version": "1.0",
+            "packageName": "com.example.app",
+            "eventTimeMillis": "1763200000000",
+            "subscriptionNotification": {
+                "version": "1.0",
+                "notificationType": 12,
+                "purchaseToken": "tok-5",
+                "subscriptionId": "gold"
+            }
+        },
+        "snapshot": {
+            "origin": "provider",
+            "provider": "google",
+            "type": "refund",
+            "provider_id": "tok-5",
+            "status": "refunded",
+            "transaction_id": null,
+            "name": "gold",
+            "product_id": "gold",
+            "price": null,
+            "active_from": null,
+            "trial_ends_at": null,
+            "ends_at": null,
+            "refund_reason": "Revoked",
+            "chargeback": false,
+            "occurred_at": "2025-11-15T09:46:40+00:00",
+            "customer_id": null,
+            "cancel_at_period_end": null,
+            "event_id": "msg-1",
+            "signal": null,
+            "subscription_id": null,
+            "cancels_at": null,
+            "items": [],
+            "raw": {
+                "version": "1.0",
+                "packageName": "com.example.app",
+                "eventTimeMillis": "1763200000000",
+                "subscriptionNotification": {
+                    "version": "1.0",
+                    "notificationType": 12,
+                    "purchaseToken": "tok-5",
+                    "subscriptionId": "gold"
+                }
+            }
+        }
+    },
+    {
+        "name": "unknown type",
+        "notification": {
+            "version": "1.0",
+            "packageName": "com.example.app",
+            "eventTimeMillis": "1763200000000",
+            "subscriptionNotification": {
+                "version": "1.0",
+                "notificationType": 99,
+                "purchaseToken": "tok-6"
+            }
+        },
+        "snapshot": {
+            "origin": "provider",
+            "provider": "google",
+            "type": "notification",
+            "provider_id": "tok-6",
+            "status": "processing",
+            "transaction_id": null,
+            "name": null,
+            "product_id": null,
+            "price": null,
+            "active_from": null,
+            "trial_ends_at": null,
+            "ends_at": null,
+            "refund_reason": null,
+            "chargeback": false,
+            "occurred_at": "2025-11-15T09:46:40+00:00",
+            "customer_id": null,
+            "cancel_at_period_end": null,
+            "event_id": "msg-1",
+            "signal": null,
+            "subscription_id": null,
+            "cancels_at": null,
+            "items": [],
+            "raw": {
+                "version": "1.0",
+                "packageName": "com.example.app",
+                "eventTimeMillis": "1763200000000",
+                "subscriptionNotification": {
+                    "version": "1.0",
+                    "notificationType": 99,
+                    "purchaseToken": "tok-6"
+                }
+            }
+        }
+    },
+    {
+        "name": "test notification",
+        "notification": {
+            "version": "1.0",
+            "packageName": "com.example.app",
+            "eventTimeMillis": "1763200000000",
+            "testNotification": {
+                "version": "1.0"
+            }
+        },
+        "snapshot": {
+            "origin": "provider",
+            "provider": "google",
+            "type": "notification",
+            "provider_id": "",
+            "status": "processing",
+            "transaction_id": null,
+            "name": null,
+            "product_id": null,
+            "price": null,
+            "active_from": null,
+            "trial_ends_at": null,
+            "ends_at": null,
+            "refund_reason": null,
+            "chargeback": false,
+            "occurred_at": "2025-11-15T09:46:40+00:00",
+            "customer_id": null,
+            "cancel_at_period_end": null,
+            "event_id": "msg-1",
+            "signal": null,
+            "subscription_id": null,
+            "cancels_at": null,
+            "items": [],
+            "raw": {
+                "version": "1.0",
+                "packageName": "com.example.app",
+                "eventTimeMillis": "1763200000000",
+                "testNotification": {
+                    "version": "1.0"
+                }
+            }
+        }
+    },
+    {
+        "name": "one-time product",
+        "notification": {
+            "version": "1.0",
+            "packageName": "com.example.app",
+            "eventTimeMillis": "1763200000000",
+            "oneTimeProductNotification": {
+                "version": "1.0",
+                "notificationType": 1,
+                "purchaseToken": "tok-7",
+                "sku": "coins"
+            }
+        },
+        "snapshot": {
+            "origin": "provider",
+            "provider": "google",
+            "type": "notification",
+            "provider_id": "",
+            "status": "processing",
+            "transaction_id": null,
+            "name": null,
+            "product_id": null,
+            "price": null,
+            "active_from": null,
+            "trial_ends_at": null,
+            "ends_at": null,
+            "refund_reason": null,
+            "chargeback": false,
+            "occurred_at": "2025-11-15T09:46:40+00:00",
+            "customer_id": null,
+            "cancel_at_period_end": null,
+            "event_id": "msg-1",
+            "signal": null,
+            "subscription_id": null,
+            "cancels_at": null,
+            "items": [],
+            "raw": {
+                "version": "1.0",
+                "packageName": "com.example.app",
+                "eventTimeMillis": "1763200000000",
+                "oneTimeProductNotification": {
+                    "version": "1.0",
+                    "notificationType": 1,
+                    "purchaseToken": "tok-7",
+                    "sku": "coins"
+                }
+            }
+        }
+    }
+]

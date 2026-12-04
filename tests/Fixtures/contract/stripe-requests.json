@@ -1,0 +1,274 @@
+[
+    {
+        "call": "customers.sync create",
+        "method": "POST",
+        "url": "https://api.stripe.com/v1/customers",
+        "body": "name=Fresh+%26+Co&email=a%2Bb%40fresh.test&address%5Bline1%5D=Main+St+1&address%5Bcity%5D=Bratislava&address%5Bpostal_code%5D=811+01&address%5Bcountry%5D=SK&metadata%5Bteam%5D=7&metadata%5Bnote%5D=x+y%2Fz&preferred_locales%5B0%5D=sk&expand%5B0%5D=tax_ids&tax_id_data%5B0%5D%5Btype%5D=eu_vat&tax_id_data%5B0%5D%5Bvalue%5D=SK+2020+1234+56",
+        "idempotency_key": "key-customer-create",
+        "stripe_version": "2026-05-27.dahlia"
+    },
+    {
+        "call": "customers.sync update",
+        "method": "POST",
+        "url": "https://api.stripe.com/v1/customers/cus_1",
+        "body": "name=Acme&expand%5B0%5D=tax_ids",
+        "idempotency_key": "key-customer-update",
+        "stripe_version": "2026-05-27.dahlia"
+    },
+    {
+        "call": "customers.sync update",
+        "method": "DELETE",
+        "url": "https://api.stripe.com/v1/customers/cus_1/tax_ids/txi_old",
+        "body": "",
+        "idempotency_key": "key-customer-update:tax_id.delete.txi_old",
+        "stripe_version": "2026-05-27.dahlia"
+    },
+    {
+        "call": "customers.sync update",
+        "method": "POST",
+        "url": "https://api.stripe.com/v1/customers/cus_1/tax_ids",
+        "body": "type=eu_vat&value=DE123456789",
+        "idempotency_key": "key-customer-update:tax_id.0",
+        "stripe_version": "2026-05-27.dahlia"
+    },
+    {
+        "call": "customers.defaultPaymentMethod",
+        "method": "GET",
+        "url": "https://api.stripe.com/v1/customers/cus_1?expand%5B0%5D=invoice_settings.default_payment_method",
+        "body": "",
+        "idempotency_key": null,
+        "stripe_version": "2026-05-27.dahlia"
+    },
+    {
+        "call": "subscriptions.create",
+        "method": "POST",
+        "url": "https://api.stripe.com/v1/subscriptions",
+        "body": "customer=cus_1&items%5B0%5D%5Bprice%5D=price_seats&items%5B0%5D%5Bquantity%5D=10&items%5B1%5D%5Bprice%5D=price_storage&items%5B1%5D%5Bmetadata%5D%5Bkind%5D=metered&trial_period_days=14&automatic_tax%5Benabled%5D=true&collection_method=send_invoice&days_until_due=30&payment_behavior=default_incomplete&metadata%5Bplan%5D=pro&billing_mode%5Btype%5D=flexible&trial_settings%5Bend_behavior%5D%5Bmissing_payment_method%5D=pause&payment_settings%5Bsave_default_payment_method%5D=on_subscription",
+        "idempotency_key": "key-create",
+        "stripe_version": "2026-05-27.dahlia"
+    },
+    {
+        "call": "subscriptions.start",
+        "method": "POST",
+        "url": "https://api.stripe.com/v1/subscriptions",
+        "body": "customer=cus_1&items%5B0%5D%5Bprice%5D=price_seats&items%5B0%5D%5Bquantity%5D=1&automatic_tax%5Benabled%5D=false&expand%5B0%5D=latest_invoice.confirmation_secret",
+        "idempotency_key": "key-start",
+        "stripe_version": "2026-05-27.dahlia"
+    },
+    {
+        "call": "subscriptions.checkout",
+        "method": "POST",
+        "url": "https://api.stripe.com/v1/checkout/sessions",
+        "body": "mode=subscription&customer=cus_1&line_items%5B0%5D%5Bprice%5D=price_seats&line_items%5B0%5D%5Bquantity%5D=3&line_items%5B1%5D%5Bprice%5D=price_storage&success_url=https%3A%2F%2Fapp.test%2Fdone%3Fsession%3D%7BCHECKOUT_SESSION_ID%7D&cancel_url=https%3A%2F%2Fapp.test%2Fcancel&client_reference_id=ref+1&automatic_tax%5Benabled%5D=true&customer_update%5Baddress%5D=auto&payment_method_collection=if_required&subscription_data%5Btrial_period_days%5D=7&subscription_data%5Bmetadata%5D%5Bplan%5D=pro&subscription_data%5Btrial_settings%5D%5Bend_behavior%5D%5Bmissing_payment_method%5D=cancel",
+        "idempotency_key": "key-checkout",
+        "stripe_version": "2026-05-27.dahlia"
+    },
+    {
+        "call": "subscriptions.updateQuantity",
+        "method": "POST",
+        "url": "https://api.stripe.com/v1/subscriptions/sub_1",
+        "body": "items%5B0%5D%5Bid%5D=si_seats&items%5B0%5D%5Bquantity%5D=12&proration_behavior=always_invoice",
+        "idempotency_key": "key-quantity",
+        "stripe_version": "2026-05-27.dahlia"
+    },
+    {
+        "call": "subscriptions.swap",
+        "method": "POST",
+        "url": "https://api.stripe.com/v1/subscriptions/sub_1",
+        "body": "items%5B0%5D%5Bid%5D=si_seats&items%5B0%5D%5Bprice%5D=price_annual&items%5B0%5D%5Bquantity%5D=12&proration_behavior=create_prorations",
+        "idempotency_key": "key-swap",
+        "stripe_version": "2026-05-27.dahlia"
+    },
+    {
+        "call": "subscriptions.addItem",
+        "method": "POST",
+        "url": "https://api.stripe.com/v1/subscriptions/sub_1",
+        "body": "items%5B0%5D%5Bprice%5D=price_storage&proration_behavior=none",
+        "idempotency_key": "key-add",
+        "stripe_version": "2026-05-27.dahlia"
+    },
+    {
+        "call": "subscriptions.removeItem",
+        "method": "POST",
+        "url": "https://api.stripe.com/v1/subscriptions/sub_1",
+        "body": "items%5B0%5D%5Bid%5D=si_storage&items%5B0%5D%5Bdeleted%5D=true&items%5B0%5D%5Bclear_usage%5D=true&proration_behavior=create_prorations",
+        "idempotency_key": "key-remove",
+        "stripe_version": "2026-05-27.dahlia"
+    },
+    {
+        "call": "subscriptions.change",
+        "method": "POST",
+        "url": "https://api.stripe.com/v1/subscriptions/sub_1",
+        "body": "items%5B0%5D%5Bid%5D=si_seats&items%5B0%5D%5Bquantity%5D=0&items%5B1%5D%5Bprice%5D=price_extra&items%5B1%5D%5Bquantity%5D=2&items%5B2%5D%5Bid%5D=si_storage&items%5B2%5D%5Bdeleted%5D=true&proration_behavior=create_prorations&proration_date=1794787200&payment_behavior=pending_if_incomplete",
+        "idempotency_key": "key-change",
+        "stripe_version": "2026-05-27.dahlia"
+    },
+    {
+        "call": "subscriptions.cancel",
+        "method": "DELETE",
+        "url": "https://api.stripe.com/v1/subscriptions/sub_1?invoice_now=true&prorate=true",
+        "body": "",
+        "idempotency_key": "key-cancel",
+        "stripe_version": "2026-05-27.dahlia"
+    },
+    {
+        "call": "subscriptions.cancel plain",
+        "method": "DELETE",
+        "url": "https://api.stripe.com/v1/subscriptions/sub_1",
+        "body": "",
+        "idempotency_key": "key-cancel-plain",
+        "stripe_version": "2026-05-27.dahlia"
+    },
+    {
+        "call": "subscriptions.cancelAtPeriodEnd",
+        "method": "POST",
+        "url": "https://api.stripe.com/v1/subscriptions/sub_1",
+        "body": "cancel_at_period_end=true",
+        "idempotency_key": "key-period-end",
+        "stripe_version": "2026-05-27.dahlia"
+    },
+    {
+        "call": "subscriptions.cancelAt date",
+        "method": "POST",
+        "url": "https://api.stripe.com/v1/subscriptions/sub_1",
+        "body": "cancel_at=1798113600&proration_behavior=none",
+        "idempotency_key": "key-cancel-at",
+        "stripe_version": "2026-05-27.dahlia"
+    },
+    {
+        "call": "subscriptions.cancelAt helper",
+        "method": "POST",
+        "url": "https://api.stripe.com/v1/subscriptions/sub_1",
+        "body": "cancel_at=max_period_end",
+        "idempotency_key": "key-cancel-at-helper",
+        "stripe_version": "2026-05-27.dahlia"
+    },
+    {
+        "call": "subscriptions.resume",
+        "method": "GET",
+        "url": "https://api.stripe.com/v1/subscriptions/sub_1",
+        "body": "",
+        "idempotency_key": null,
+        "stripe_version": "2026-05-27.dahlia"
+    },
+    {
+        "call": "subscriptions.resume",
+        "method": "POST",
+        "url": "https://api.stripe.com/v1/subscriptions/sub_1",
+        "body": "cancel_at_period_end=false",
+        "idempotency_key": "key-resume",
+        "stripe_version": "2026-05-27.dahlia"
+    },
+    {
+        "call": "subscriptions.refresh",
+        "method": "GET",
+        "url": "https://api.stripe.com/v1/subscriptions/sub%20a%2Fb%3Fc",
+        "body": "",
+        "idempotency_key": null,
+        "stripe_version": "2026-05-27.dahlia"
+    },
+    {
+        "call": "subscriptions.preview",
+        "method": "POST",
+        "url": "https://api.stripe.com/v1/invoices/create_preview",
+        "body": "subscription=sub_1&subscription_details%5Bitems%5D%5B0%5D%5Bid%5D=si_seats&subscription_details%5Bitems%5D%5B0%5D%5Bprice%5D=price_annual&subscription_details%5Bproration_behavior%5D=create_prorations&subscription_details%5Bproration_date%5D=1794787200",
+        "idempotency_key": null,
+        "stripe_version": "2026-05-27.dahlia"
+    },
+    {
+        "call": "subscriptions.swap unknown item",
+        "method": "GET",
+        "url": "https://api.stripe.com/v1/subscription_items/si_x",
+        "body": "",
+        "idempotency_key": null,
+        "stripe_version": "2026-05-27.dahlia"
+    },
+    {
+        "call": "subscriptions.swap unknown item",
+        "method": "POST",
+        "url": "https://api.stripe.com/v1/subscriptions/sub_1",
+        "body": "items%5B0%5D%5Bid%5D=si_x&items%5B0%5D%5Bprice%5D=price_annual&proration_behavior=create_prorations",
+        "idempotency_key": "key-swap-unknown",
+        "stripe_version": "2026-05-27.dahlia"
+    },
+    {
+        "call": "meters.create",
+        "method": "POST",
+        "url": "https://api.stripe.com/v1/billing/meters",
+        "body": "display_name=Storage+%28GB%29&event_name=storage&default_aggregation%5Bformula%5D=last&customer_mapping%5Btype%5D=by_id&customer_mapping%5Bevent_payload_key%5D=stripe_customer_id&value_settings%5Bevent_payload_key%5D=gb",
+        "idempotency_key": "key-meter",
+        "stripe_version": "2026-05-27.dahlia"
+    },
+    {
+        "call": "meters.create count",
+        "method": "POST",
+        "url": "https://api.stripe.com/v1/billing/meters",
+        "body": "display_name=API+calls&event_name=api_calls&default_aggregation%5Bformula%5D=count&customer_mapping%5Btype%5D=by_id&customer_mapping%5Bevent_payload_key%5D=stripe_customer_id",
+        "idempotency_key": "key-meter-count",
+        "stripe_version": "2026-05-27.dahlia"
+    },
+    {
+        "call": "meters.find",
+        "method": "GET",
+        "url": "https://api.stripe.com/v1/billing/meters?status=active&limit=100",
+        "body": "",
+        "idempotency_key": null,
+        "stripe_version": "2026-05-27.dahlia"
+    },
+    {
+        "call": "meters.report",
+        "method": "POST",
+        "url": "https://api.stripe.com/v1/billing/meter_events",
+        "body": "event_name=storage&payload%5Bstripe_customer_id%5D=cus_1&payload%5Bvalue%5D=1.5&identifier=storage-7-2026-11-15&timestamp=1794733200",
+        "idempotency_key": "storage-7-2026-11-15",
+        "stripe_version": "2026-05-27.dahlia"
+    },
+    {
+        "call": "meters.report id",
+        "method": "POST",
+        "url": "https://api.stripe.com/v1/billing/meter_events",
+        "body": "event_name=storage&payload%5Bstripe_customer_id%5D=cus_9&payload%5Bvalue%5D=0&identifier=id-2",
+        "idempotency_key": "id-2",
+        "stripe_version": "2026-05-27.dahlia"
+    },
+    {
+        "call": "invoices.list",
+        "method": "GET",
+        "url": "https://api.stripe.com/v1/invoices?customer=cus_1&limit=25&starting_after=in_9",
+        "body": "",
+        "idempotency_key": null,
+        "stripe_version": "2026-05-27.dahlia"
+    },
+    {
+        "call": "invoices.list default",
+        "method": "GET",
+        "url": "https://api.stripe.com/v1/invoices?customer=cus_1&limit=10",
+        "body": "",
+        "idempotency_key": null,
+        "stripe_version": "2026-05-27.dahlia"
+    },
+    {
+        "call": "invoices.lastPaymentFailure",
+        "method": "GET",
+        "url": "https://api.stripe.com/v1/payment_intents?customer=cus_1&limit=10&expand%5B0%5D=data.latest_charge",
+        "body": "",
+        "idempotency_key": null,
+        "stripe_version": "2026-05-27.dahlia"
+    },
+    {
+        "call": "checkout.setup",
+        "method": "POST",
+        "url": "https://api.stripe.com/v1/checkout/sessions",
+        "body": "mode=setup&customer=cus_1&currency=eur&success_url=https%3A%2F%2Fapp.test%2Fok&cancel_url=https%3A%2F%2Fapp.test%2Fback&metadata%5Bpurchases_default_payment_method%5D=true",
+        "idempotency_key": "key-setup",
+        "stripe_version": "2026-05-27.dahlia"
+    },
+    {
+        "call": "portal",
+        "method": "POST",
+        "url": "https://api.stripe.com/v1/billing_portal/sessions",
+        "body": "customer=cus_1&return_url=https%3A%2F%2Fapp.test%2Fbilling",
+        "idempotency_key": "key-portal",
+        "stripe_version": "2026-05-27.dahlia"
+    }
+]

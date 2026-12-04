@@ -1,0 +1,142 @@
+[
+    {
+        "input": 1,
+        "value": {
+            "ok": "1"
+        }
+    },
+    {
+        "input": 0,
+        "value": {
+            "ok": "0"
+        }
+    },
+    {
+        "input": -7,
+        "value": {
+            "ok": "-7"
+        }
+    },
+    {
+        "input": "12.50",
+        "value": {
+            "ok": "12.50"
+        }
+    },
+    {
+        "input": "-0",
+        "value": {
+            "ok": "0"
+        }
+    },
+    {
+        "input": "007",
+        "value": {
+            "ok": "007"
+        }
+    },
+    {
+        "input": {
+            "float": 1.5
+        },
+        "value": {
+            "ok": "1.5"
+        }
+    },
+    {
+        "input": {
+            "float": 0.1
+        },
+        "value": {
+            "ok": "0.1"
+        }
+    },
+    {
+        "input": {
+            "float": -2.5
+        },
+        "value": {
+            "ok": "-2.5"
+        }
+    },
+    {
+        "input": {
+            "float": 1.0e-13
+        },
+        "value": {
+            "ok": "0"
+        }
+    },
+    {
+        "input": {
+            "float": 123456789.12345679
+        },
+        "value": {
+            "ok": "123456789.123456791043"
+        }
+    },
+    {
+        "input": {
+            "float": 1.0e+20
+        },
+        "value": {
+            "ok": "100000000000000000000"
+        }
+    },
+    {
+        "input": {
+            "float": 1.0e-12
+        },
+        "value": {
+            "ok": "0.000000000001"
+        }
+    },
+    {
+        "input": {
+            "float": 0.6666666666666666
+        },
+        "value": {
+            "ok": "0.666666666667"
+        }
+    },
+    {
+        "input": "abc",
+        "value": {
+            "error": "A meter event value must be a number."
+        }
+    },
+    {
+        "input": "1e5",
+        "value": {
+            "error": "A meter event value must be a number."
+        }
+    },
+    {
+        "input": ".5",
+        "value": {
+            "error": "A meter event value must be a number."
+        }
+    },
+    {
+        "input": "",
+        "value": {
+            "error": "A meter event value must be a number."
+        }
+    },
+    {
+        "input": {
+            "float": "NAN"
+        },
+        "value": {
+            "error": "A meter event value must be a finite number."
+        }
+    },
+    {
+        "input": {
+            "float": "INF"
+        },
+        "value": {
+            "error": "A meter event value must be a finite number."
+        }
+    }
+]

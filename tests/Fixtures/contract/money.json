@@ -1,0 +1,401 @@
+{
+    "stripe": [
+        {
+            "amount": 1999,
+            "currency": "usd",
+            "money": {
+                "ok": {
+                    "minor": "1999",
+                    "decimal": "19.99",
+                    "currency": "USD"
+                }
+            }
+        },
+        {
+            "amount": 500,
+            "currency": "isk",
+            "money": {
+                "ok": {
+                    "minor": "5",
+                    "decimal": "5",
+                    "currency": "ISK"
+                }
+            }
+        },
+        {
+            "amount": 1,
+            "currency": "isk",
+            "money": {
+                "error": "[0.01] has more precision than 0 decimal place(s); pass a rounding mode to round it explicitly."
+            }
+        },
+        {
+            "amount": 5,
+            "currency": "mga",
+            "money": {
+                "ok": {
+                    "minor": "500",
+                    "decimal": "5.00",
+                    "currency": "MGA"
+                }
+            }
+        },
+        {
+            "amount": 50000,
+            "currency": "UGX",
+            "money": {
+                "ok": {
+                    "minor": "500",
+                    "decimal": "500",
+                    "currency": "UGX"
+                }
+            }
+        },
+        {
+            "amount": 1234,
+            "currency": "jpy",
+            "money": {
+                "ok": {
+                    "minor": "1234",
+                    "decimal": "1234",
+                    "currency": "JPY"
+                }
+            }
+        },
+        {
+            "amount": 12345,
+            "currency": "kwd",
+            "money": {
+                "ok": {
+                    "minor": "12345",
+                    "decimal": "12.345",
+                    "currency": "KWD"
+                }
+            }
+        },
+        {
+            "amount": -250,
+            "currency": "eur",
+            "money": {
+                "ok": {
+                    "minor": "-250",
+                    "decimal": "-2.50",
+                    "currency": "EUR"
+                }
+            }
+        },
+        {
+            "amount": "0012",
+            "currency": "usd",
+            "money": {
+                "ok": {
+                    "minor": "12",
+                    "decimal": "0.12",
+                    "currency": "USD"
+                }
+            }
+        },
+        {
+            "amount": 100,
+            "currency": "xyz",
+            "money": {
+                "error": "The currency [XYZ] is not registered. Register custom currencies with Currencies::register() or money.currencies.custom."
+            }
+        }
+    ],
+    "apple": [
+        {
+            "type": "SUBSCRIBED",
+            "transaction": {
+                "price": 1990,
+                "currency": "USD"
+            },
+            "money": {
+                "minor": "199",
+                "decimal": "1.99",
+                "currency": "USD"
+            }
+        },
+        {
+            "type": "DID_RENEW",
+            "transaction": {
+                "price": 1995,
+                "currency": "USD"
+            },
+            "money": {
+                "minor": "200",
+                "decimal": "2.00",
+                "currency": "USD"
+            }
+        },
+        {
+            "type": "DID_RENEW",
+            "transaction": {
+                "price": 1994,
+                "currency": "USD"
+            },
+            "money": {
+                "minor": "199",
+                "decimal": "1.99",
+                "currency": "USD"
+            }
+        },
+        {
+            "type": "ONE_TIME_CHARGE",
+            "transaction": {
+                "price": 120000,
+                "currency": "JPY"
+            },
+            "money": {
+                "minor": "120",
+                "decimal": "120",
+                "currency": "JPY"
+            }
+        },
+        {
+            "type": "ONE_TIME_CHARGE",
+            "transaction": {
+                "price": 1234,
+                "currency": "KWD"
+            },
+            "money": {
+                "minor": "1234",
+                "decimal": "1.234",
+                "currency": "KWD"
+            }
+        },
+        {
+            "type": "REFUND",
+            "transaction": {
+                "price": 1990,
+                "currency": "USD",
+                "revocationType": "REFUND_PRORATED",
+                "revocationPercentage": 67932
+            },
+            "money": {
+                "minor": "135",
+                "decimal": "1.35",
+                "currency": "USD"
+            }
+        },
+        {
+            "type": "REFUND",
+            "transaction": {
+                "price": 1990,
+                "currency": "USD",
+                "revocationType": "REFUND_FULL",
+                "revocationPercentage": 100000
+            },
+            "money": {
+                "minor": "199",
+                "decimal": "1.99",
+                "currency": "USD"
+            }
+        },
+        {
+            "type": "REFUND",
+            "transaction": {
+                "price": 1990,
+                "currency": "USD",
+                "revocationPercentage": 100001
+            },
+            "money": null
+        },
+        {
+            "type": "REFUND",
+            "transaction": {
+                "price": 1990,
+                "currency": "USD",
+                "revocationType": "FAMILY_REVOKE"
+            },
+            "money": null
+        },
+        {
+            "type": "REVOKE",
+            "transaction": {
+                "price": 1990,
+                "currency": "USD"
+            },
+            "money": null
+        },
+        {
+            "type": "DID_RENEW",
+            "transaction": {
+                "price": 1990,
+                "currency": "USD",
+                "inAppOwnershipType": "FAMILY_SHARED"
+            },
+            "money": null
+        },
+        {
+            "type": "DID_RENEW",
+            "transaction": {
+                "price": "1990",
+                "currency": "USD"
+            },
+            "money": null
+        },
+        {
+            "type": "DID_RENEW",
+            "transaction": {
+                "price": 1990,
+                "currency": "ZZZ"
+            },
+            "money": null
+        },
+        {
+            "type": "DID_RENEW",
+            "transaction": {
+                "price": -1990,
+                "currency": "USD"
+            },
+            "money": {
+                "minor": "-199",
+                "decimal": "-1.99",
+                "currency": "USD"
+            }
+        }
+    ],
+    "google": [
+        {
+            "value": {
+                "units": "1",
+                "nanos": 990000000,
+                "currencyCode": "USD"
+            },
+            "money": {
+                "minor": "199",
+                "decimal": "1.99",
+                "currency": "USD"
+            }
+        },
+        {
+            "value": {
+                "units": "1",
+                "nanos": 995000000,
+                "currencyCode": "USD"
+            },
+            "money": {
+                "minor": "200",
+                "decimal": "2.00",
+                "currency": "USD"
+            }
+        },
+        {
+            "value": {
+                "units": "1",
+                "nanos": 994999999,
+                "currencyCode": "USD"
+            },
+            "money": {
+                "minor": "199",
+                "decimal": "1.99",
+                "currency": "USD"
+            }
+        },
+        {
+            "value": {
+                "units": "-1",
+                "nanos": -500000000,
+                "currencyCode": "USD"
+            },
+            "money": {
+                "minor": "-150",
+                "decimal": "-1.50",
+                "currency": "USD"
+            }
+        },
+        {
+            "value": {
+                "nanos": 500000000,
+                "currencyCode": "JPY"
+            },
+            "money": {
+                "minor": "1",
+                "decimal": "1",
+                "currency": "JPY"
+            }
+        },
+        {
+            "value": {
+                "units": "1500",
+                "nanos": 500000000,
+                "currencyCode": "JPY"
+            },
+            "money": {
+                "minor": "1501",
+                "decimal": "1501",
+                "currency": "JPY"
+            }
+        },
+        {
+            "value": {
+                "units": 3,
+                "currencyCode": "EUR"
+            },
+            "money": {
+                "minor": "300",
+                "decimal": "3.00",
+                "currency": "EUR"
+            }
+        },
+        {
+            "value": {
+                "currencyCode": "EUR"
+            },
+            "money": {
+                "minor": "0",
+                "decimal": "0.00",
+                "currency": "EUR"
+            }
+        },
+        {
+            "value": {
+                "units": "1",
+                "nanos": 1000000000,
+                "currencyCode": "USD"
+            },
+            "money": null
+        },
+        {
+            "value": {
+                "units": "1.5",
+                "currencyCode": "USD"
+            },
+            "money": null
+        },
+        {
+            "value": {
+                "units": 1.5,
+                "currencyCode": "USD"
+            },
+            "money": null
+        },
+        {
+            "value": {
+                "units": "1",
+                "nanos": 1.0,
+                "currencyCode": "USD"
+            },
+            "money": null
+        },
+        {
+            "value": {
+                "units": "1",
+                "currencyCode": ""
+            },
+            "money": null
+        },
+        {
+            "value": {
+                "units": "1",
+                "currencyCode": "ZZZ"
+            },
+            "money": null
+        },
+        {
+            "value": "not an object",
+            "money": null
+        }
+    ]
+}

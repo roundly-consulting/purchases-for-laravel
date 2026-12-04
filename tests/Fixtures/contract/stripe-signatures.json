@@ -1,0 +1,127 @@
+{
+    "now": 1700000000,
+    "secret": "whsec_contract",
+    "payload": "{\"id\":\"evt_1\",\"object\":\"event\"}",
+    "tolerance": 300,
+    "vectors": [
+        {
+            "name": "valid",
+            "header": "t=1700000000,v1=4fb6a1324e2af5f386ed8237791986f5809effa0d172c20f36f119d282533768",
+            "verdict": {
+                "ok": "verified"
+            }
+        },
+        {
+            "name": "second v1 matches",
+            "header": "t=1700000000,v1=0000000000000000000000000000000000000000000000000000000000000000,v0=abc,v1=4fb6a1324e2af5f386ed8237791986f5809effa0d172c20f36f119d282533768",
+            "verdict": {
+                "ok": "verified"
+            }
+        },
+        {
+            "name": "missing timestamp",
+            "header": "v1=4fb6a1324e2af5f386ed8237791986f5809effa0d172c20f36f119d282533768",
+            "verdict": {
+                "error": "Malformed Stripe-Signature header."
+            }
+        },
+        {
+            "name": "non-digit timestamp",
+            "header": "t=17a,v1=4fb6a1324e2af5f386ed8237791986f5809effa0d172c20f36f119d282533768",
+            "verdict": {
+                "error": "Malformed Stripe-Signature header."
+            }
+        },
+        {
+            "name": "negative timestamp",
+            "header": "t=-5,v1=4fb6a1324e2af5f386ed8237791986f5809effa0d172c20f36f119d282533768",
+            "verdict": {
+                "error": "Malformed Stripe-Signature header."
+            }
+        },
+        {
+            "name": "no v1",
+            "header": "t=1700000000,v0=4fb6a1324e2af5f386ed8237791986f5809effa0d172c20f36f119d282533768",
+            "verdict": {
+                "error": "Malformed Stripe-Signature header."
+            }
+        },
+        {
+            "name": "empty header",
+            "header": "",
+            "verdict": {
+                "error": "Malformed Stripe-Signature header."
+            }
+        },
+        {
+            "name": "spaces after commas",
+            "header": "t=1700000000, v1=4fb6a1324e2af5f386ed8237791986f5809effa0d172c20f36f119d282533768",
+            "verdict": {
+                "error": "Malformed Stripe-Signature header."
+            }
+        },
+        {
+            "name": "wrong signature",
+            "header": "t=1700000000,v1=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "verdict": {
+                "error": "Stripe webhook signature mismatch."
+            }
+        },
+        {
+            "name": "upper-case hex",
+            "header": "t=1700000000,v1=4FB6A1324E2AF5F386ED8237791986F5809EFFA0D172C20F36F119D282533768",
+            "verdict": {
+                "error": "Stripe webhook signature mismatch."
+            }
+        },
+        {
+            "name": "other payload",
+            "header": "t=1700000000,v1=28400dd5156c49246e5cff0c99f2dcd9ca56147e230f482404366d12196d5f6f",
+            "verdict": {
+                "error": "Stripe webhook signature mismatch."
+            }
+        },
+        {
+            "name": "stale by 301",
+            "header": "t=1699999699,v1=82f69e1c420ca5fb883ebe1fce215d4e29e1be8338b8121cf79de90d98538f95",
+            "verdict": {
+                "error": "Stripe webhook timestamp is outside the tolerance zone."
+            }
+        },
+        {
+            "name": "stale by 300",
+            "header": "t=1699999700,v1=b438e85b0a1684bfb6d10aa6f7bee4fe3720b90dc69481553dddb5417af4cfbf",
+            "verdict": {
+                "ok": "verified"
+            }
+        },
+        {
+            "name": "future by 301",
+            "header": "t=1700000301,v1=56d3d8ab366b2928823cb37598048041609b141f9b1446dcac3a54ea6dadd420",
+            "verdict": {
+                "error": "Stripe webhook timestamp is outside the tolerance zone."
+            }
+        },
+        {
+            "name": "wrong and stale",
+            "header": "t=1699999000,v1=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "verdict": {
+                "error": "Stripe webhook signature mismatch."
+            }
+        },
+        {
+            "name": "pair without value",
+            "header": "t=1700000000,v1",
+            "verdict": {
+                "error": "Malformed Stripe-Signature header."
+            }
+        },
+        {
+            "name": "value with equals",
+            "header": "t=1700000000,v1=4fb6a1324e2af5f386ed8237791986f5809effa0d172c20f36f119d282533768=x",
+            "verdict": {
+                "error": "Stripe webhook signature mismatch."
+            }
+        }
+    ]
+}
