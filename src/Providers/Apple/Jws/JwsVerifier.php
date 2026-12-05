@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace RoundlyConsulting\Purchases\Providers\Apple\Jws;
 
+use RoundlyConsulting\Crypto\Codec\Base64Url;
 use RoundlyConsulting\Crypto\Exceptions\CryptoException;
 use RoundlyConsulting\Crypto\Hash\HashAlgorithm;
-use RoundlyConsulting\Crypto\Jose\Jws;
 use RoundlyConsulting\Crypto\Signature\Algorithm;
 use RoundlyConsulting\Crypto\Signature\Es;
 use RoundlyConsulting\Crypto\Signature\Key\EcKey;
@@ -75,9 +75,8 @@ class JwsVerifier
      */
     protected const MAX_CLOCK_SKEW = 3600;
 
-    public function __construct(
-        private readonly Jws $jws = new Jws,
-    ) {}
+    // Kept (empty) so subclasses that call parent::__construct() keep working.
+    public function __construct() {}
 
     /**
      * The trust anchors the chain is pinned to. Overridable only so a test can
@@ -219,9 +218,23 @@ class JwsVerifier
      * Verify the token's ES256 signature with the (already trusted) leaf
      * certificate's public key. The algorithm is pinned to ES256 before the
      * signature is touched, so an `alg` swap in the header cannot downgrade it.
+     *
+     * The signature is checked over the token's own segments rather than through
+     * `Jws::verify()`, whose 8 KiB cap refuses every real notification: Apple
+     * puts three certificates in each header and nests two signed tokens.
      */
     protected function verifySignature(DecodedToken $token, Certificate $certificate): bool
     {
+        if (($token->header['alg'] ?? null) !== Algorithm::ES256->value || array_key_exists('crit', $token->header)) {
+            return false;
+        }
+
+        $segments = explode('.', $token->compact);
+
+        if (count($segments) !== 3) {
+            return false;
+        }
+
         try {
             $key = $certificate->publicKey();
 
@@ -229,11 +242,9 @@ class JwsVerifier
                 return false;
             }
 
-            $this->jws->verify($token->compact, new Es($key), Algorithm::ES256);
+            return (new Es($key))->verify($segments[0].'.'.$segments[1], Base64Url::decode($segments[2]));
         } catch (CryptoException) {
             return false;
         }
-
-        return true;
     }
 }

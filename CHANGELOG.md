@@ -4,6 +4,12 @@ All notable changes to `purchases-for-laravel` are documented in this file. The 
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- An App Store notification larger than 8 KiB (every real one: three certificates in each JWS header, and the signed transaction and renewal info nested inside) failed verification with "Payload verification failed.". The ES256 signature is now checked over the token's own segments instead of through crypto's size-capped `Jws::verify()`.
+
 ## 2.3.0 - 2026-11-14
 
 ### Added

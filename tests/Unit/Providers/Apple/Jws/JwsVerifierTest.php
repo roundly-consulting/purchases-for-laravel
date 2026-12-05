@@ -68,6 +68,28 @@ it('verifies a genuine apple notification end to end', function (): void {
     expect($manager->parse($compact)->claims['notificationUUID'])->toBe('n-1');
 });
 
+it('verifies a real-sized notification whose signed transaction and renewal info push it past 8 KiB', function (): void {
+    $chain = appleFixtureChain();
+    $compact = appleFixtureToken([
+        'notificationUUID' => 'n-2',
+        'notificationType' => 'DID_RENEW',
+        'data' => [
+            'bundleId' => 'com.example.app',
+            'environment' => 'Production',
+            'signedTransactionInfo' => appleFixtureToken(['transactionId' => '1001', 'originalTransactionId' => '1000', 'productId' => 'pro.monthly'], $chain),
+            'signedRenewalInfo' => appleFixtureToken(['originalTransactionId' => '1000', 'autoRenewProductId' => 'pro.monthly', 'autoRenewStatus' => 1], $chain),
+        ],
+    ], $chain);
+
+    // Apple's own payloads are this shape: three certificates in every header, twice nested.
+    expect(strlen($compact))->toBeGreaterThan(8192);
+
+    $manager = new JwsManager(fixtureVerifier());
+    $manager->verify($compact);
+
+    expect($manager->parse($compact)->claims['notificationUUID'])->toBe('n-2');
+});
+
 it('pins the intermediate and root, never the leaf', function (): void {
     $chain = TestCertificates::chain();
 
