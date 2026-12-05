@@ -5,6 +5,10 @@ declare(strict_types=1);
 use Carbon\CarbonInterface;
 use RoundlyConsulting\Money\Money;
 use RoundlyConsulting\Purchases\Enum\Status;
+use RoundlyConsulting\Purchases\Providers\Apple\Enums\AutoRenewStatus;
+use RoundlyConsulting\Purchases\Providers\Apple\Enums\Environment;
+use RoundlyConsulting\Purchases\Providers\Apple\Enums\ExpirationIntent;
+use RoundlyConsulting\Purchases\Providers\Apple\Enums\RevocationReason;
 use RoundlyConsulting\Purchases\Providers\Apple\ValueObjects\AppMetadata;
 use RoundlyConsulting\Purchases\Providers\Apple\ValueObjects\FromRaw;
 use RoundlyConsulting\Purchases\Support\DataSet;
@@ -36,6 +40,26 @@ it('returns the default for a non scalar enum value', function (): void {
     $dataset = new DataSet(['status' => ['array']]);
 
     expect($dataset->enum('status', Status::class, Status::Failed))->toBe(Status::Failed);
+});
+
+/*
+ * verifyReceipt answers carry their int enums as strings ("auto_renew_status": "1"), and a
+ * PHP enum's tryFrom() throws a TypeError for the other scalar type under strict types.
+ */
+it('reads an int enum from an integer string and a string enum from an integer', function (): void {
+    $dataset = new DataSet([
+        'auto_renew_status' => '1',
+        'cancellation_reason' => '0',
+        'expiration_intent' => 'soon',
+        'padded' => ' 1',
+        'environment' => 5,
+    ]);
+
+    expect($dataset->enum('auto_renew_status', AutoRenewStatus::class))->toBe(AutoRenewStatus::Active)
+        ->and($dataset->enum('cancellation_reason', RevocationReason::class))->toBe(RevocationReason::Other)
+        ->and($dataset->enum('expiration_intent', ExpirationIntent::class))->toBeNull()
+        ->and($dataset->enum('padded', AutoRenewStatus::class))->toBeNull()
+        ->and($dataset->enum('environment', Environment::class))->toBeNull();
 });
 
 it('parses boolean values from strings and natives', function (): void {

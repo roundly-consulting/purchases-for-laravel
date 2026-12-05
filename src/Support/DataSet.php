@@ -7,6 +7,7 @@ namespace RoundlyConsulting\Purchases\Support;
 use BackedEnum;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Carbon;
+use ReflectionEnum;
 use RoundlyConsulting\Purchases\Providers\Apple\ValueObjects\FromRaw;
 
 /**
@@ -69,6 +70,20 @@ final class DataSet
 
         if (! is_string($value) && ! is_int($value)) {
             return value($default);
+        }
+
+        // tryFrom() takes only the enum's own backing type under strict types, and verifyReceipt
+        // sends its int enums as strings ("auto_renew_status": "1").
+        if ((string) (new ReflectionEnum($enum))->getBackingType() === 'int') {
+            if (is_string($value)) {
+                if ($value !== (string) (int) $value) {
+                    return value($default);
+                }
+
+                $value = (int) $value;
+            }
+        } else {
+            $value = (string) $value;
         }
 
         return $enum::tryFrom($value) ?? value($default);

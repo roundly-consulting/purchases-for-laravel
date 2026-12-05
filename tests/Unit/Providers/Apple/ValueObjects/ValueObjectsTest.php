@@ -5,9 +5,12 @@ declare(strict_types=1);
 use Carbon\CarbonInterface;
 use RoundlyConsulting\Purchases\Providers\Apple\Enums\AutoRenewStatus;
 use RoundlyConsulting\Purchases\Providers\Apple\Enums\Environment;
+use RoundlyConsulting\Purchases\Providers\Apple\Enums\ExpirationIntent;
 use RoundlyConsulting\Purchases\Providers\Apple\Enums\OfferType;
 use RoundlyConsulting\Purchases\Providers\Apple\Enums\Ownership;
 use RoundlyConsulting\Purchases\Providers\Apple\Enums\ProductType;
+use RoundlyConsulting\Purchases\Providers\Apple\Enums\RetryPeriod;
+use RoundlyConsulting\Purchases\Providers\Apple\Enums\RevocationReason;
 use RoundlyConsulting\Purchases\Providers\Apple\ValueObjects\AppMetadata;
 use RoundlyConsulting\Purchases\Providers\Apple\ValueObjects\AutoRenew;
 use RoundlyConsulting\Purchases\Providers\Apple\ValueObjects\LatestReceiptInfo;
@@ -79,6 +82,29 @@ it('builds pending renewal info', function (): void {
 
     expect($renewal->productId)->toBe('prod')
         ->and($renewal->autoRenewStatus)->toBe(AutoRenewStatus::Inactive);
+});
+
+it('reads verifyReceipt renewal info, whose int enums are strings', function (): void {
+    $renewal = PendingRenewal::fromRaw([
+        'auto_renew_product_id' => 'pro.yearly',
+        'original_transaction_id' => '1000',
+        'product_id' => 'pro.monthly',
+        'auto_renew_status' => '1',
+        'expiration_intent' => '1',
+        'is_in_billing_retry_period' => '0',
+    ]);
+    $info = LatestReceiptInfo::fromRaw([
+        'original_transaction_id' => '1000',
+        'transaction_id' => '1001',
+        'product_id' => 'pro.monthly',
+        'quantity' => '1',
+        'cancellation_reason' => '1',
+    ]);
+
+    expect($renewal->autoRenewStatus)->toBe(AutoRenewStatus::Active)
+        ->and($renewal->expirationIntent)->toBe(ExpirationIntent::VoluntaryCancel)
+        ->and($renewal->retryPeriod)->toBe(RetryPeriod::StoppedAttempting)
+        ->and($info->cancellationReason)->toBe(RevocationReason::AppIssue);
 });
 
 it('builds transaction info with product type', function (): void {
