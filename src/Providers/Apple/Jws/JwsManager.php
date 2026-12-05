@@ -21,6 +21,13 @@ class JwsManager
 {
     private const SUPPORTED_ALGORITHM = 'ES256';
 
+    /**
+     * The longest signed payload decoded. A real notification is about 25 KiB (three
+     * certificates in each header, the signed transaction and renewal info nested inside),
+     * past crypto's 8 KiB bearer-token cap, so the bound is this provider's own.
+     */
+    public const int MAX_ENCODED_BYTES = 65536;
+
     public function __construct(
         private readonly JwsVerifier $verifier = new JwsVerifier,
     ) {}
@@ -30,6 +37,10 @@ class JwsManager
      */
     public function parse(string $payload): DecodedToken
     {
+        if (strlen($payload) > self::MAX_ENCODED_BYTES) {
+            throw VerificationException::because('Malformed JWS payload; it exceeds '.self::MAX_ENCODED_BYTES.' bytes.');
+        }
+
         $segments = explode('.', $payload);
 
         if (count($segments) !== 3) {

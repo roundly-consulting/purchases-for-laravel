@@ -45,6 +45,23 @@ it('rejects a payload that does not have three segments', function (): void {
     (new JwsManager)->parse('only.two');
 })->throws(VerificationException::class, 'Malformed JWS payload; expected three segments.');
 
+/*
+ * A real notification is about 25 KiB (three certificates per header, two nested tokens), so
+ * crypto's 8 KiB bearer-token cap is too tight. The decode effort is still bounded: past
+ * 64 KiB nothing is decoded.
+ */
+it('parses a token up to 64 KiB and refuses a larger one before decoding it', function (): void {
+    $sized = fn (int $length): string => makeJws(['alg' => 'ES256'], ['blob' => str_repeat('x', $length)]);
+    $fits = $sized(1000);
+    $fits = $sized(1000 + intdiv((65536 - strlen($fits)) * 3, 4));
+
+    expect(strlen($fits))->toBeLessThanOrEqual(65536)
+        ->and(strlen($fits))->toBeGreaterThan(65536 - 8)
+        ->and((new JwsManager)->parse($fits)->claims)->toHaveKey('blob')
+        ->and(fn () => (new JwsManager)->parse($sized(65536)))
+        ->toThrow(VerificationException::class, 'Malformed JWS payload; it exceeds 65536 bytes.');
+});
+
 it('rejects an unsupported algorithm', function (): void {
     (new JwsManager)->parse(makeJws(['alg' => 'RS256'], ['a' => 1]));
 })->throws(VerificationException::class, 'Unsupported JWS algorithm; only ES256 is supported.');
