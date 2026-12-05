@@ -15,7 +15,7 @@ final class Receipt extends BaseValueObject implements FromRaw
      * @param  array<string, mixed>  $raw
      */
     public function __construct(
-        public readonly string $adamId,
+        public readonly ?string $adamId,
         public readonly ?string $appItemId,
         public readonly ?string $applicationVersion,
         public readonly ?string $bundleId,
@@ -40,11 +40,11 @@ final class Receipt extends BaseValueObject implements FromRaw
         $dataset = new DataSet($raw);
 
         return new self(
-            adamId: $dataset->value('adam_id'),
-            appItemId: $dataset->value('app_item_id'),
+            adamId: self::idText($dataset->value('adam_id')),
+            appItemId: self::idText($dataset->value('app_item_id')),
             applicationVersion: $dataset->value('application_version'),
             bundleId: $dataset->value('bundle_id'),
-            downloadId: $dataset->value('download_id'),
+            downloadId: self::idText($dataset->value('download_id')),
             expirationDate: $dataset->datetime('expiration_date_ms'),
             latestReceiptInfo: $dataset->arrayOf('in_app', LatestReceiptInfo::class),
             originalPurchaseDate: $dataset->datetime('original_purchase_date_ms'),
@@ -56,5 +56,13 @@ final class Receipt extends BaseValueObject implements FromRaw
             preOrderDate: $dataset->datetime('preorder_date_ms'),
             raw: $dataset->retrieved(),
         );
+    }
+
+    /**
+     * Apple sends these ids as int64 numbers (0 in the sandbox); they are kept as text.
+     */
+    private static function idText(mixed $value): ?string
+    {
+        return is_int($value) || (is_string($value) && $value !== '') ? (string) $value : null;
     }
 }

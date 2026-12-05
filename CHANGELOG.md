@@ -10,6 +10,7 @@ All notable changes to `purchases-for-laravel` are documented in this file. The 
 
 - An App Store notification larger than 8 KiB (every real one: three certificates in each JWS header, and the signed transaction and renewal info nested inside) failed verification with "Payload verification failed.". The ES256 signature is now checked over the token's own segments instead of through crypto's size-capped `Jws::verify()`.
 - An App Store verifyReceipt answer threw a `TypeError`: Apple sends `auto_renew_status`, `expiration_intent`, `is_in_billing_retry_period`, `price_consent_status` and `cancellation_reason` as strings, and an int-backed enum's `tryFrom()` refuses a string under strict types. An integer string now reads as its int enum case (and an integer as a string enum's), anything else as the default.
+- A verifyReceipt answer with a `receipt` block threw a `TypeError`: Apple sends `adam_id`, `app_item_id` and `download_id` as int64 numbers. They now read as text, as the Rust twin reads them, and `Receipt::$adamId` is nullable (Apple marks it optional).
 
 ## 2.3.0 - 2026-11-14
 

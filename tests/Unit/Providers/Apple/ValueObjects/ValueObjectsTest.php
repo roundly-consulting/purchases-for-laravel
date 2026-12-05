@@ -156,6 +156,24 @@ it('builds a receipt with a nested list of latest receipt info', function (): vo
         ->and($receipt->receiptCreationDate)->toBeInstanceOf(CarbonInterface::class);
 });
 
+/*
+ * Apple sends a receipt's adam_id, app_item_id and download_id as int64 numbers (0 in the
+ * sandbox): they read as text, and a receipt without them still reads.
+ */
+it('reads the numeric ids of a real receipt as text', function (): void {
+    $receipt = Receipt::fromRaw([
+        'adam_id' => 1234567,
+        'app_item_id' => 0,
+        'download_id' => 89,
+        'bundle_id' => 'com.example',
+    ]);
+
+    expect($receipt->adamId)->toBe('1234567')
+        ->and($receipt->appItemId)->toBe('0')
+        ->and($receipt->downloadId)->toBe('89')
+        ->and(Receipt::fromRaw(['bundle_id' => 'com.example'])->adamId)->toBeNull();
+});
+
 it('describes receipt statuses', function (): void {
     expect((new ReceiptStatus(0))->isValid())->toBeTrue()
         ->and((new ReceiptStatus(21006))->isValid())->toBeTrue()
