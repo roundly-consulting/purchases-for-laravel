@@ -6,7 +6,14 @@ All notable changes to `purchases-for-laravel` are documented in this file. The 
 
 ## Unreleased
 
+### Added
+
+- `purchases.settings.apple.accept_sandbox_receipts` (`PURCHASES_APPLE_ACCEPT_SANDBOX_RECEIPTS`, default off): lets a production host retry a `21007` verifyReceipt answer in the sandbox and accept it, for App Review and TestFlight.
+
 ### Fixed
+
+- **Security:** `Apple::callback()` (verifyReceipt) accepted a valid receipt from any app, and a production host accepted every sandbox receipt through the `21007` retry. A free sandbox purchase in another app, with a look-alike product id, read as paid. A receipt must now name the configured `bundle_id` ("Apple receipt is for another app.") and environment ("Apple receipt is for another environment."), as notifications and transactions already must, and the sandbox retry is opt-in. Breaking: `callback()` now needs `bundle_id`, and a production host that relied on the retry sets `PURCHASES_APPLE_ACCEPT_SANDBOX_RECEIPTS=true`.
+- An App Store signed payload is decoded only up to 64 KiB (`JwsManager::MAX_ENCODED_BYTES`); a larger one is refused before decoding.
 
 - An App Store notification larger than 8 KiB (every real one: three certificates in each JWS header, and the signed transaction and renewal info nested inside) failed verification with "Payload verification failed.". The ES256 signature is now checked over the token's own segments instead of through crypto's size-capped `Jws::verify()`.
 - An App Store verifyReceipt answer threw a `TypeError`: Apple sends `auto_renew_status`, `expiration_intent`, `is_in_billing_retry_period`, `price_consent_status` and `cancellation_reason` as strings, and an int-backed enum's `tryFrom()` refuses a string under strict types. An integer string now reads as its int enum case (and an integer as a string enum's), anything else as the default.

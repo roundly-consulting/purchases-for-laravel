@@ -107,12 +107,18 @@ class Apple extends BaseProvider implements VerifiesConnectivity
      * @deprecated Apple's verifyReceipt endpoint is deprecated. Prefer the
      *             App Store Server API via AppStoreServerApi::transaction().
      *
-     * @throws VerificationException an invalid, malformed or rejected receipt
+     * The receipt must be for the configured bundle id and environment; a sandbox receipt
+     * reaches a production host only with `purchases.settings.apple.accept_sandbox_receipts`.
+     *
+     * @throws VerificationException an invalid, malformed or rejected receipt, or one for another app
      * @throws RequestException an Apple outage, a rate limit or a refused request (401, 403)
      * @throws ConnectionException Apple could not be reached
      */
     public function callback(Request $request): mixed
     {
+        // Bound before Apple is asked: without a bundle id no receipt can be accepted.
+        $identity = AppIdentity::fromConfig();
+
         $body = [
             'receipt-data' => $request->getContent(),
             'password' => $this->config['password'],
@@ -127,14 +133,22 @@ class Apple extends BaseProvider implements VerifiesConnectivity
         $raw = $verify($this->client());
         $sandbox = $this->sandbox();
 
+        $acceptSandbox = $this->acceptsSandboxReceipts();
+
         // Apple: verify with production first, then with the sandbox on 21007 — a sandbox
-        // receipt (App Review, TestFlight) sent to production.
-        if (! $sandbox && is_array($raw) && ($raw['status'] ?? null) === self::SANDBOX_RECEIPT) {
+        // receipt (App Review, TestFlight) sent to production. A production host takes that
+        // second answer only when it opts in: a sandbox purchase costs nothing, so otherwise
+        // the 21007 stands and the receipt is refused.
+        if (! $sandbox && $acceptSandbox && is_array($raw) && ($raw['status'] ?? null) === self::SANDBOX_RECEIPT) {
             $raw = $verify($this->client()->baseUrl($this->receiptHost(sandbox: true)));
             $sandbox = true;
         }
 
-        return $this->receipt($raw, $sandbox);
+        $response = $this->receipt($raw, $sandbox);
+
+        $identity->assertReceipt($response, $acceptSandbox);
+
+        return $response;
     }
 
     /**
@@ -333,6 +347,12 @@ class Apple extends BaseProvider implements VerifiesConnectivity
     {
         return Config::for(['purchases.settings.apple.sandbox' => $this->config['sandbox'] ?? null])
             ->boolean('purchases.settings.apple.sandbox');
+    }
+
+    private function acceptsSandboxReceipts(): bool
+    {
+        return Config::for(['purchases.settings.apple.accept_sandbox_receipts' => $this->config['accept_sandbox_receipts'] ?? null])
+            ->boolean('purchases.settings.apple.accept_sandbox_receipts');
     }
 
     private function receiptHost(bool $sandbox): string

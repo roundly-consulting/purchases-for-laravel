@@ -146,6 +146,7 @@ it('decodes nested signed renewal and transaction info', function (): void {
 
 it('verifies a receipt callback and returns the response', function (): void {
     config()->set('purchases.settings.apple', [
+        'bundle_id' => 'com.example.app',
         'sandbox' => true,
         'url' => [
             'live' => 'https://buy.itunes.apple.com',
@@ -159,6 +160,7 @@ it('verifies a receipt callback and returns the response', function (): void {
             'status' => 0,
             'environment' => 'Sandbox',
             'latest_receipt' => 'base64-receipt',
+            'receipt' => ['adam_id' => 1, 'bundle_id' => 'com.example.app'],
         ]),
     ]);
 
@@ -174,6 +176,7 @@ it('verifies a receipt callback and returns the response', function (): void {
 
 it('names the full key when the sandbox switch is not a boolean (strict config)', function (): void {
     config()->set('purchases.settings.apple', [
+        'bundle_id' => 'com.example.app',
         'sandbox' => 'disabled',
         'url' => [
             'live' => 'https://buy.itunes.apple.com',
@@ -192,6 +195,7 @@ it('names the full key when the sandbox switch is not a boolean (strict config)'
 
 it('throws when the receipt status is invalid', function (): void {
     config()->set('purchases.settings.apple', [
+        'bundle_id' => 'com.example.app',
         'sandbox' => false,
         'url' => [
             'live' => 'https://buy.itunes.apple.com',
@@ -215,14 +219,14 @@ it('throws when the receipt status is invalid', function (): void {
  * only its `status`: the status decides, and the response never fails on what it leaves out.
  */
 it('refuses an invalid receipt whose response names no environment', function (): void {
-    config()->set('purchases.settings.apple', ['sandbox' => false, 'password' => 'secret']);
+    config()->set('purchases.settings.apple', ['bundle_id' => 'com.example.app', 'sandbox' => false, 'password' => 'secret']);
     Http::fake(['*/verifyReceipt' => Http::response(['status' => 21003])]);
 
     (new Apple)->callback(Request::create('/callback', 'POST', content: 'receipt-data'));
 })->throws(VerificationException::class, '[21003]The system couldn’t authenticate the receipt.');
 
 it('refuses a verifyReceipt response without a status', function (mixed $body): void {
-    config()->set('purchases.settings.apple', ['sandbox' => false, 'password' => 'secret']);
+    config()->set('purchases.settings.apple', ['bundle_id' => 'com.example.app', 'sandbox' => false, 'password' => 'secret']);
     Http::fake(['*/verifyReceipt' => Http::response($body)]);
 
     (new Apple)->callback(Request::create('/callback', 'POST', content: 'receipt-data'));
@@ -233,8 +237,8 @@ it('refuses a verifyReceipt response without a status', function (mixed $body): 
 ])->throws(VerificationException::class, 'Malformed App Store verifyReceipt response.');
 
 it('takes a valid receipt\'s environment from the host that verified it when apple omits it', function (bool $sandbox, Environment $expected): void {
-    config()->set('purchases.settings.apple', ['sandbox' => $sandbox, 'password' => 'secret']);
-    Http::fake(['*/verifyReceipt' => Http::response(['status' => 0, 'latest_receipt' => 'base64-receipt'])]);
+    config()->set('purchases.settings.apple', ['bundle_id' => 'com.example.app', 'sandbox' => $sandbox, 'password' => 'secret']);
+    Http::fake(['*/verifyReceipt' => Http::response(['status' => 0, 'latest_receipt' => 'base64-receipt', 'receipt' => ['adam_id' => 1, 'bundle_id' => 'com.example.app']])]);
 
     $response = (new Apple)->callback(Request::create('/callback', 'POST', content: 'receipt-data'));
 
@@ -247,13 +251,13 @@ it('takes a valid receipt\'s environment from the host that verified it when app
 /*
  * Apple: "Verify your receipt first with the production URL; then verify with the sandbox
  * URL if you receive a 21007 status code" — how App Review and TestFlight receipts verify
- * against a production host.
+ * against a production host that accepts sandbox receipts (off by default).
  */
-it('verifies a sandbox receipt against the sandbox when production answers 21007', function (): void {
-    config()->set('purchases.settings.apple', ['sandbox' => false, 'password' => 'secret']);
+it('verifies a sandbox receipt against the sandbox when production answers 21007 and the host accepts them', function (): void {
+    config()->set('purchases.settings.apple', ['bundle_id' => 'com.example.app', 'sandbox' => false, 'accept_sandbox_receipts' => true, 'password' => 'secret']);
     Http::fake([
         'buy.itunes.apple.com/*' => Http::response(['status' => 21007]),
-        'sandbox.itunes.apple.com/*' => Http::response(['status' => 0, 'environment' => 'Sandbox', 'latest_receipt' => 'base64-receipt']),
+        'sandbox.itunes.apple.com/*' => Http::response(['status' => 0, 'environment' => 'Sandbox', 'latest_receipt' => 'base64-receipt', 'receipt' => ['adam_id' => 1, 'bundle_id' => 'com.example.app']]),
     ]);
 
     $response = (new Apple)->callback(Request::create('/callback', 'POST', content: 'receipt-data'));
@@ -271,7 +275,7 @@ it('verifies a sandbox receipt against the sandbox when production answers 21007
 });
 
 it('does not retry a receipt the sandbox refuses', function (): void {
-    config()->set('purchases.settings.apple', ['sandbox' => true, 'password' => 'secret']);
+    config()->set('purchases.settings.apple', ['bundle_id' => 'com.example.app', 'sandbox' => true, 'password' => 'secret']);
     Http::fake(['*' => Http::response(['status' => 21008])]);
 
     expect(fn () => (new Apple)->callback(Request::create('/callback', 'POST', content: 'receipt-data')))
@@ -287,7 +291,7 @@ it('does not retry a receipt the sandbox refuses', function (): void {
  * with a 500. That holds on the sandbox retry too.
  */
 it('refuses a receipt apple rejects, keeping apple\'s answer', function (bool $retry, int $status): void {
-    config()->set('purchases.settings.apple', ['sandbox' => false, 'password' => 'secret']);
+    config()->set('purchases.settings.apple', ['bundle_id' => 'com.example.app', 'sandbox' => false, 'accept_sandbox_receipts' => true, 'password' => 'secret']);
     Http::fake([
         'buy.itunes.apple.com/*' => $retry ? Http::response(['status' => 21007]) : Http::response('Bad Request', $status),
         'sandbox.itunes.apple.com/*' => Http::response('Bad Request', $status),
@@ -310,7 +314,7 @@ it('refuses a receipt apple rejects, keeping apple\'s answer', function (bool $r
 ]);
 
 it('leaves an apple failure that is not about the receipt as it is', function (bool $retry, int $status): void {
-    config()->set('purchases.settings.apple', ['sandbox' => false, 'password' => 'secret']);
+    config()->set('purchases.settings.apple', ['bundle_id' => 'com.example.app', 'sandbox' => false, 'accept_sandbox_receipts' => true, 'password' => 'secret']);
     Http::fake([
         'buy.itunes.apple.com/*' => $retry ? Http::response(['status' => 21007]) : Http::response('unavailable', $status),
         'sandbox.itunes.apple.com/*' => Http::response('unavailable', $status),
@@ -330,7 +334,7 @@ it('leaves an apple failure that is not about the receipt as it is', function (b
 ]);
 
 it('leaves a connection failure of a receipt verification as it is', function (): void {
-    config()->set('purchases.settings.apple', ['sandbox' => false, 'password' => 'secret']);
+    config()->set('purchases.settings.apple', ['bundle_id' => 'com.example.app', 'sandbox' => false, 'password' => 'secret']);
     Http::fake(['*' => fn () => throw new ConnectException('Connection timed out.', new Psr7Request('POST', 'https://buy.itunes.apple.com/verifyReceipt'))]);
 
     expect(fn () => (new Apple)->callback(Request::create('/callback', 'POST', content: 'receipt-data')))
@@ -397,6 +401,7 @@ it('maps a notification without transaction info into a notification result', fu
 
 it('targets the live url when not in sandbox mode', function (): void {
     config()->set('purchases.settings.apple', [
+        'bundle_id' => 'com.example.app',
         'sandbox' => false,
         'url' => [
             'live' => 'https://buy.itunes.apple.com',
@@ -406,7 +411,7 @@ it('targets the live url when not in sandbox mode', function (): void {
     ]);
 
     Http::fake([
-        '*/verifyReceipt' => Http::response(['status' => 0, 'environment' => 'Production']),
+        '*/verifyReceipt' => Http::response(['status' => 0, 'environment' => 'Production', 'receipt' => ['adam_id' => 1, 'bundle_id' => 'com.example.app']]),
     ]);
 
     (new Apple)->callback(Request::create('/callback', 'POST', content: 'receipt-data'));
@@ -1187,3 +1192,64 @@ it('carries the time apple signed the notification', function (): void {
     expect($result->occurredAt()?->getTimestampMs())->toBe(1_700_000_123_456)
         ->and(appleNotificationFor('ONE_TIME_CHARGE')->result(appleSignedRequest())->occurredAt())->toBeNull();
 });
+
+/*
+ * A verifyReceipt status 0 proves only that Apple issued the receipt, never that it is this
+ * host's app's: Apple validates every app's receipts. Unbound, a receipt from another app (a
+ * free sandbox or TestFlight purchase of a look-alike product id) would read as paid. Like
+ * notifications and transactions, a receipt is accepted only for the configured bundle id and
+ * environment, and a sandbox receipt reaches a production host only when it opts in.
+ */
+it('refuses a valid receipt for another app', function (mixed $receipt): void {
+    config()->set('purchases.settings.apple', ['bundle_id' => 'com.example.app', 'sandbox' => false, 'password' => 'secret']);
+    Http::fake(['*/verifyReceipt' => Http::response(['status' => 0, 'environment' => 'Production', ...$receipt])]);
+
+    (new Apple)->callback(Request::create('/callback', 'POST', content: 'receipt-data'));
+})->with([
+    'another bundle id' => [['receipt' => ['adam_id' => 1, 'bundle_id' => 'com.other.app']]],
+    'no bundle id' => [['receipt' => ['adam_id' => 1]]],
+    'no receipt' => [[]],
+])->throws(VerificationException::class, 'Apple receipt is for another app.');
+
+it('refuses a receipt when no bundle id is configured', function (): void {
+    config()->set('purchases.settings.apple', ['sandbox' => false, 'password' => 'secret']);
+    Http::fake(['*/verifyReceipt' => Http::response(['status' => 0, 'environment' => 'Production', 'receipt' => ['adam_id' => 1, 'bundle_id' => 'com.example.app']])]);
+
+    (new Apple)->callback(Request::create('/callback', 'POST', content: 'receipt-data'));
+})->throws(VerificationException::class, 'Apple bundle id is not configured');
+
+it('refuses a sandbox receipt on a production host by default, without asking the sandbox', function (): void {
+    config()->set('purchases.settings.apple', ['bundle_id' => 'com.example.app', 'sandbox' => false, 'password' => 'secret']);
+    Http::fake([
+        'buy.itunes.apple.com/*' => Http::response(['status' => 21007]),
+        'sandbox.itunes.apple.com/*' => Http::response(['status' => 0, 'environment' => 'Sandbox', 'receipt' => ['adam_id' => 0, 'bundle_id' => 'com.example.app']]),
+    ]);
+
+    expect(fn () => (new Apple)->callback(Request::create('/callback', 'POST', content: 'receipt-data')))
+        ->toThrow(VerificationException::class, '[21007]');
+
+    Http::assertSentCount(1);
+});
+
+it('refuses a receipt answer for another environment', function (bool $sandbox, string $environment): void {
+    config()->set('purchases.settings.apple', ['bundle_id' => 'com.example.app', 'sandbox' => $sandbox, 'password' => 'secret']);
+    Http::fake(['*/verifyReceipt' => Http::response(['status' => 0, 'environment' => $environment, 'receipt' => ['adam_id' => 1, 'bundle_id' => 'com.example.app']])]);
+
+    (new Apple)->callback(Request::create('/callback', 'POST', content: 'receipt-data'));
+})->with([
+    'sandbox on a production host' => [false, 'Sandbox'],
+    'production on a sandbox host' => [true, 'Production'],
+])->throws(VerificationException::class, 'Apple receipt is for another environment.');
+
+it('accepts a receipt for the configured app', function (bool $sandbox, string $environment): void {
+    config()->set('purchases.settings.apple', ['bundle_id' => 'com.example.app', 'sandbox' => $sandbox, 'password' => 'secret']);
+    Http::fake(['*/verifyReceipt' => Http::response(['status' => 0, 'environment' => $environment, 'receipt' => ['adam_id' => 1234567, 'bundle_id' => 'com.example.app']])]);
+
+    $response = (new Apple)->callback(Request::create('/callback', 'POST', content: 'receipt-data'));
+
+    expect($response->receipt?->bundleId)->toBe('com.example.app')
+        ->and($response->environment->value)->toBe($environment);
+})->with([
+    'production' => [false, 'Production'],
+    'sandbox' => [true, 'Sandbox'],
+]);

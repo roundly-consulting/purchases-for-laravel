@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Queue;
 use RoundlyConsulting\PackageToolkit\Exceptions\InvalidConfigurationException as ToolkitInvalidConfigurationException;
 use RoundlyConsulting\PackageToolkit\Support\Config;
@@ -12,6 +13,7 @@ use RoundlyConsulting\Purchases\Actions\RecordProviderNotificationAction;
 use RoundlyConsulting\Purchases\Exceptions\InvalidConfigurationException;
 use RoundlyConsulting\Purchases\Jobs\ProcessProviderNotification;
 use RoundlyConsulting\Purchases\Models\PurchaseNotification;
+use RoundlyConsulting\Purchases\Providers\Apple\Apple;
 use RoundlyConsulting\Purchases\Providers\Google\Auth\PushAuthenticator;
 use RoundlyConsulting\Purchases\Testing\FakeResult;
 
@@ -58,6 +60,8 @@ it('reads every boolean env switch as a real boolean', function (string $name, s
     'routes off' => ['PURCHASES_ROUTES_ENABLED', 'routes.enabled', 'off', false],
     'apple sandbox 1' => ['PURCHASES_APPLE_SANDBOX', 'settings.apple.sandbox', '1', true],
     'apple sandbox off' => ['PURCHASES_APPLE_SANDBOX', 'settings.apple.sandbox', 'off', false],
+    'apple sandbox receipts yes' => ['PURCHASES_APPLE_ACCEPT_SANDBOX_RECEIPTS', 'settings.apple.accept_sandbox_receipts', 'yes', true],
+    'apple sandbox receipts 0' => ['PURCHASES_APPLE_ACCEPT_SANDBOX_RECEIPTS', 'settings.apple.accept_sandbox_receipts', '0', false],
     'google acknowledge 0' => ['PURCHASES_GOOGLE_ACKNOWLEDGE', 'settings.google.acknowledge', '0', false],
     'google acknowledge off' => ['PURCHASES_GOOGLE_ACKNOWLEDGE', 'settings.google.acknowledge', 'off', false],
     'google push authenticate no' => ['PURCHASES_GOOGLE_PUSH_AUTHENTICATE', 'settings.google.push.authenticate', 'no', false],
@@ -70,6 +74,7 @@ it('hands a mistyped env switch through raw (strict config)', function (string $
     'queue' => ['PURCHASES_QUEUE_ENABLED', 'queue.enabled'],
     'routes' => ['PURCHASES_ROUTES_ENABLED', 'routes.enabled'],
     'apple sandbox' => ['PURCHASES_APPLE_SANDBOX', 'settings.apple.sandbox'],
+    'apple sandbox receipts' => ['PURCHASES_APPLE_ACCEPT_SANDBOX_RECEIPTS', 'settings.apple.accept_sandbox_receipts'],
     'google acknowledge' => ['PURCHASES_GOOGLE_ACKNOWLEDGE', 'settings.google.acknowledge'],
     'google push authenticate' => ['PURCHASES_GOOGLE_PUSH_AUTHENTICATE', 'settings.google.push.authenticate'],
 ]);
@@ -81,6 +86,7 @@ it('keeps the switch defaults when the env is unset', function (string $path, bo
     'queue' => ['queue.enabled', false],
     'routes' => ['routes.enabled', false],
     'apple sandbox' => ['settings.apple.sandbox', false],
+    'apple sandbox receipts' => ['settings.apple.accept_sandbox_receipts', false],
     'google acknowledge' => ['settings.google.acknowledge', true],
     'google push authenticate' => ['settings.google.push.authenticate', true],
 ]);
@@ -95,6 +101,12 @@ it('refuses a mistyped switch at its read path (strict config)', function (strin
 })->with([
     'audit' => ['purchases.audit.enabled', fn () => app(RecordProviderNotificationAction::class)->execute(FakeResult::purchase('stripe', 'pi_typo'))],
     'queue' => ['purchases.queue.enabled', fn () => app(HandleProviderResultAction::class)->execute(FakeResult::purchase('stripe', 'pi_typo_queue'))],
+    'apple sandbox receipts' => ['purchases.settings.apple.accept_sandbox_receipts', function (): void {
+        config()->set('purchases.settings.apple.bundle_id', 'com.example.app');
+        Http::fake(['*' => Http::response(['status' => 21007])]);
+
+        (new Apple)->callback(Request::create('/callback', 'POST', content: 'receipt-data'));
+    }],
 ]);
 
 it('writes an audit row when auditing is switched on with an env string', function (): void {

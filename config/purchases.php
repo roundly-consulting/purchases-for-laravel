@@ -127,6 +127,15 @@ return [
              | come from, and which verifyReceipt / App Store Server API host is called.
              */
             'sandbox' => env('PURCHASES_APPLE_SANDBOX', false),
+
+            /*
+             | verifyReceipt only. A receipt is accepted for bundle_id and the environment
+             | above. Apple's App Review and TestFlight send sandbox receipts to production
+             | builds (production answers 21007); a production host retries those in the
+             | sandbox and accepts them only when this is on. Off, a sandbox receipt is
+             | refused, since anyone can make a sandbox purchase for free.
+             */
+            'accept_sandbox_receipts' => env('PURCHASES_APPLE_ACCEPT_SANDBOX_RECEIPTS', false),
             'url' => [
                 'live' => env('PURCHASES_APPLE_LIVE_URL', 'https://buy.itunes.apple.com'),
                 'sandbox' => env('PURCHASES_APPLE_SANDBOX_URL', 'https://sandbox.itunes.apple.com'),

@@ -7,6 +7,7 @@ namespace RoundlyConsulting\Purchases\Providers\Apple;
 use RoundlyConsulting\PackageToolkit\Support\Config;
 use RoundlyConsulting\Purchases\Exceptions\VerificationException;
 use RoundlyConsulting\Purchases\Providers\Apple\Enums\Environment;
+use RoundlyConsulting\Purchases\Providers\Apple\ValueObjects\ReceiptResponse;
 use RoundlyConsulting\Purchases\Providers\Apple\ValueObjects\ServerNotificationDecodedPayload;
 use RoundlyConsulting\Purchases\Providers\Apple\ValueObjects\TransactionInfo;
 use RoundlyConsulting\Purchases\Support\PurchasesConfig;
@@ -103,6 +104,26 @@ final readonly class AppIdentity
 
         if ($transaction->environment !== $this->environment) {
             throw VerificationException::because('Apple transaction is for another environment.');
+        }
+    }
+
+    /**
+     * Reject a verifyReceipt answer for another app or environment. Apple validates every
+     * app's receipts, so a status 0 proves nothing about whose app bought it. A Sandbox
+     * receipt passes a production host only when it opted in to them.
+     *
+     * @throws VerificationException
+     */
+    public function assertReceipt(ReceiptResponse $response, bool $acceptSandbox = false): void
+    {
+        if ($response->receipt?->bundleId !== $this->bundleId) {
+            throw VerificationException::because('Apple receipt is for another app.');
+        }
+
+        $environment = $response->environment;
+
+        if ($environment !== $this->environment && ! ($acceptSandbox && $environment === Environment::Sandbox)) {
+            throw VerificationException::because('Apple receipt is for another environment.');
         }
     }
 
