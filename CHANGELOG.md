@@ -6,6 +6,16 @@ All notable changes to `purchases-for-laravel` are documented in this file. The 
 
 ## Unreleased
 
+## 3.0.0 - 2026-12-16
+
+### Upgrading
+
+- `Apple::callback()` (verifyReceipt) now needs `purchases.settings.apple.bundle_id`; a receipt for another app or environment is refused.
+- Set `PURCHASES_APPLE_ACCEPT_SANDBOX_RECEIPTS=true` only while an app is in App Review or TestFlight on a production host; leave it off otherwise.
+- `Purchases::sync()` (and `PurchasesManager::sync()`) takes an optional second `$owner` argument; a subclass overriding `sync()` adds it to its signature.
+- `Receipt::$adamId` is now `?string` (Apple sends it as a number and marks it optional); read it as nullable text.
+- `JwsVerifier` no longer takes a `Jws` instance in its constructor; construct it without arguments.
+
 ### Added
 
 - `Purchases::sync($result, $owner)`: an optional owner links a synced purchase or subscription that has none yet, so an Apple or Google receipt verified for a signed-in user is owned without setting `owner_type`/`owner_id` by hand. An owner already linked is never replaced; the audit row does not keep it, so a replay links only through a billing customer.
@@ -15,7 +25,6 @@ All notable changes to `purchases-for-laravel` are documented in this file. The 
 
 - **Security:** `Apple::callback()` (verifyReceipt) accepted a valid receipt from any app, and a production host accepted every sandbox receipt through the `21007` retry. A free sandbox purchase in another app, with a look-alike product id, read as paid. A receipt must now name the configured `bundle_id` ("Apple receipt is for another app.") and environment ("Apple receipt is for another environment."), as notifications and transactions already must, and the sandbox retry is opt-in. Breaking: `callback()` now needs `bundle_id`, and a production host that relied on the retry sets `PURCHASES_APPLE_ACCEPT_SANDBOX_RECEIPTS=true`.
 - An App Store signed payload is decoded only up to 64 KiB (`JwsManager::MAX_ENCODED_BYTES`); a larger one is refused before decoding.
-
 - An App Store notification larger than 8 KiB (every real one: three certificates in each JWS header, and the signed transaction and renewal info nested inside) failed verification with "Payload verification failed.". The ES256 signature is now checked over the token's own segments instead of through crypto's size-capped `Jws::verify()`.
 - An App Store verifyReceipt answer threw a `TypeError`: Apple sends `auto_renew_status`, `expiration_intent`, `is_in_billing_retry_period`, `price_consent_status` and `cancellation_reason` as strings, and an int-backed enum's `tryFrom()` refuses a string under strict types. An integer string now reads as its int enum case (and an integer as a string enum's), anything else as the default.
 - A verifyReceipt answer with a `receipt` block threw a `TypeError`: Apple sends `adam_id`, `app_item_id` and `download_id` as int64 numbers. They now read as text, as the Rust twin reads them, and `Receipt::$adamId` is nullable (Apple marks it optional).
