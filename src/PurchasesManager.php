@@ -94,11 +94,12 @@ class PurchasesManager
     /**
      * Persist a result you already hold (already verified), audited like a webhook and
      * always synchronously. Returns the Purchase, Subscription or PurchaseRefund, or null
-     * for an informational result.
+     * for an informational result. `$owner` links a purchase or subscription that has no
+     * owner yet (Apple and Google results never name one); an owner already linked is kept.
      */
-    public function sync(ProviderResult $result): ?Model
+    public function sync(ProviderResult $result, ?Model $owner = null): ?Model
     {
-        return $this->container->make(SyncProviderResultAction::class)->execute($result);
+        return $this->container->make(SyncProviderResultAction::class)->execute($result, $owner);
     }
 
     /**

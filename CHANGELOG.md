@@ -8,6 +8,7 @@ All notable changes to `purchases-for-laravel` are documented in this file. The 
 
 ### Added
 
+- `Purchases::sync($result, $owner)`: an optional owner links a synced purchase or subscription that has none yet, so an Apple or Google receipt verified for a signed-in user is owned without setting `owner_type`/`owner_id` by hand. An owner already linked is never replaced; the audit row does not keep it, so a replay links only through a billing customer.
 - `purchases.settings.apple.accept_sandbox_receipts` (`PURCHASES_APPLE_ACCEPT_SANDBOX_RECEIPTS`, default off): lets a production host retry a `21007` verifyReceipt answer in the sandbox and accept it, for App Review and TestFlight.
 
 ### Fixed

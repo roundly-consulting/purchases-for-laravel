@@ -15,7 +15,7 @@ use RoundlyConsulting\Purchases\Testing\PurchasesFake;
  * @method static list<string> ids()
  * @method static \RoundlyConsulting\Purchases\Contracts\ProviderResult result(string $id, \Illuminate\Http\Request $request)
  * @method static \Illuminate\Database\Eloquent\Model handle(string $id, \Illuminate\Http\Request $request)
- * @method static \Illuminate\Database\Eloquent\Model|null sync(\RoundlyConsulting\Purchases\Contracts\ProviderResult $result)
+ * @method static \Illuminate\Database\Eloquent\Model|null sync(\RoundlyConsulting\Purchases\Contracts\ProviderResult $result, \Illuminate\Database\Eloquent\Model|null $owner = null)
  * @method static \Illuminate\Database\Eloquent\Model|null replay(\RoundlyConsulting\Purchases\Models\PurchaseNotification|int $notification)
  * @method static \RoundlyConsulting\Purchases\OwnerPurchases for(\Illuminate\Database\Eloquent\Model $owner)
  * @method static bool canBill(string $id)

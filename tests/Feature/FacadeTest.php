@@ -91,6 +91,34 @@ it('syncs an informational result to null, audited but recording nothing', funct
         ->and(PurchaseNotification::query()->sole()->processed_at)->not->toBeNull();
 });
 
+it('links a synced Apple or Google row to the owner the host hands in', function (): void {
+    $ada = User::query()->create(['name' => 'Ada']);
+
+    $purchase = Purchases::sync(FakeResult::purchase('apple', 'txn_owned'), $ada);
+    $subscription = Purchases::sync(FakeResult::subscription('google', 'GPA.owned'), $ada);
+
+    expect($purchase?->getAttribute('owner_type'))->toBe($ada->getMorphClass())
+        ->and((string) $purchase?->getAttribute('owner_id'))->toBe((string) $ada->getKey())
+        ->and($subscription?->getAttribute('owner_type'))->toBe($ada->getMorphClass())
+        ->and((string) $subscription?->getAttribute('owner_id'))->toBe((string) $ada->getKey())
+        ->and(Purchases::for($ada)->purchases()->count())->toBe(1)
+        ->and(Purchases::for($ada)->subscriptions()->count())->toBe(1);
+});
+
+it('never replaces an owner already linked when a later sync names another', function (): void {
+    $ada = User::query()->create(['name' => 'Ada']);
+    $grace = User::query()->create(['name' => 'Grace']);
+
+    Purchases::sync(FakeResult::subscription('apple', 'orig-owned'), $ada);
+    $again = Purchases::sync(FakeResult::subscription('apple', 'orig-owned', Status::InGracePeriod), $grace);
+
+    expect((string) $again?->getAttribute('owner_id'))->toBe((string) $ada->getKey());
+});
+
+it('still syncs without an owner, leaving the row unlinked', function (): void {
+    expect(Purchases::sync(FakeResult::purchase('apple', 'txn_ownerless'))?->getAttribute('owner_type'))->toBeNull();
+});
+
 it('syncs synchronously even when webhook processing is queued', function (): void {
     config()->set('purchases.queue.enabled', true);
 

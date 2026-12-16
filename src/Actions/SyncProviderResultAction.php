@@ -20,6 +20,10 @@ use RoundlyConsulting\Purchases\Enum\NotificationOrigin;
  * audit row says so truthfully: `signature_verified = false`, origin `host`.
  * Returns the persisted Purchase, Subscription or PurchaseRefund, or null for an
  * informational result (which records nothing but is still audited).
+ *
+ * `$owner` links a purchase or subscription that has no owner yet — the user an Apple or
+ * Google receipt came from, which the stores never name. An owner already linked is never
+ * replaced, and the audit row does not keep it: a replay links only through a billing customer.
  */
 final readonly class SyncProviderResultAction
 {
@@ -28,11 +32,11 @@ final readonly class SyncProviderResultAction
         private RecordProviderResultAction $record,
     ) {}
 
-    public function execute(ProviderResult $result): ?Model
+    public function execute(ProviderResult $result, ?Model $owner = null): ?Model
     {
         $notification = $this->audit->execute($result, NotificationOrigin::Host);
 
-        $model = $this->record->execute($result);
+        $model = $this->record->execute($result, $owner);
 
         $notification?->update(['processed_at' => Carbon::now()]);
 

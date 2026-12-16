@@ -112,11 +112,11 @@ final class PurchasesFake extends PurchasesManager
             ?? NotificationResultFactory::transient($result);
     }
 
-    public function sync(ProviderResult $result): ?Model
+    public function sync(ProviderResult $result, ?Model $owner = null): ?Model
     {
         $this->synced[] = $result;
 
-        return parent::sync($result);
+        return parent::sync($result, $owner);
     }
 
     public function replay(PurchaseNotification|int $notification): ?Model

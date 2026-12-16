@@ -347,8 +347,9 @@ class Google extends BaseProvider implements VerifiesConnectivity
 
     /**
      * Verify a purchase token your app sent up (see callback()) and map it into a result —
-     * record it with `Purchases::sync()`. Call it from your own authenticated route: the
-     * package's webhook route only takes authenticated Pub/Sub pushes.
+     * record it with `Purchases::sync($result, $user)`, which links it to that owner. Call it
+     * from your own authenticated route: the package's webhook route only takes authenticated
+     * Pub/Sub pushes.
      */
     public function callbackResult(Request $request): ProviderResult
     {
